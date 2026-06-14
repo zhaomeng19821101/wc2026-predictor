@@ -1,0 +1,23 @@
+{
+  "bank": 9900,
+  "history": [
+    {
+      "bet_id": "21f29c87",
+      "team_a": "美国",
+      "team_b": "巴拉圭",
+      "bet_type": "1X2",
+      "stake": 100,
+      "odds": 2.5,
+      "pick": "home",
+      "status": "pending",
+      "placed_at": "2026-06-12",
+      "result": null
+    }
+  ],
+  "stats": {
+    "total_bets": 1,
+    "wins": 0,
+    "roi": 0,
+    "peak_bank": 10000
+  }
+}

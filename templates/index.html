@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026世界超大杯 — 世界杯预测引擎</title>
+<style>
+:root {
+  --bg: #f5f6fa;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --text: #1a1a2e;
+  --text-dim: #555;
+  --gold: #f0c850;
+  --gold-dark: #e0a020;
+  --green: #4ade80;
+  --red: #f87171;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --nav-blur: rgba(245, 246, 250, 0.92);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{color:var(--blue);text-decoration:none;}
+
+/* Nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:var(--nav-blur);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--card-border);
+  padding:0 2rem;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-size:1.25rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:1.5rem;list-style:none;}
+.nav-links a{color:var(--text-dim);font-size:0.9rem;transition:color .3s;}
+.nav-links a:hover{color:var(--text);}
+
+/* Hero */
+.hero{
+  margin-top:60px;padding:4rem 2rem 3rem;
+  text-align:center;
+  background:linear-gradient(180deg, rgba(240,200,80,0.05) 0%, transparent 100%);
+}
+.hero h1{
+  font-size:2.8rem;font-weight:800;margin-bottom:.5rem;
+  background:linear-gradient(135deg,var(--gold),#d4a030 60%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{color:var(--text-dim);font-size:1.05rem;margin-bottom:2rem;}
+.hero-top3{
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+  margin-top:2rem;
+}
+.champion-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:16px;padding:1.5rem 2rem;width:220px;
+  text-align:center;transition:transform .4s,box-shadow .4s;
+  position:relative;overflow:hidden;
+}
+.champion-card:hover{transform:translateY(-6px);box-shadow:0 4px 16px rgba(0,0,0,0.1);}
+.champion-card.rank-1{border-color:var(--gold);}
+.champion-card.rank-2{border-color:var(--blue);}
+.champion-card.rank-3{border-color:var(--green);}
+.champion-card .rank-badge{
+  position:absolute;top:12px;right:12px;
+  font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:20px;
+}
+.rank-1 .rank-badge{background:var(--gold);color:#000;}
+.rank-2 .rank-badge{background:var(--blue);color:#fff;}
+.rank-3 .rank-badge{background:var(--green);color:#000;}
+.champion-card .team-name{font-size:1.2rem;font-weight:700;margin:.5rem 0;}
+.champion-card .prob{font-size:2.4rem;font-weight:800;color:var(--gold);}
+.champion-card .prob-label{font-size:.8rem;color:var(--text-dim);}
+.champion-card .elo{font-size:.85rem;color:var(--text-dim);margin-top:.3rem;}
+
+/* Progress bar */
+.progress-bar{
+  height:6px;background:rgba(0,0,0,0.06);border-radius:3px;
+  margin-top:.5rem;overflow:hidden;
+}
+.progress-fill{
+  height:100%;border-radius:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-dark));
+  transition:width 1s ease;
+}
+
+/* Section */
+.section{padding:3rem 2rem;max-width:1400px;margin:0 auto;}
+.section-title{
+  font-size:1.6rem;font-weight:700;margin-bottom:1.5rem;padding-bottom:.5rem;
+  border-bottom:2px solid var(--card-border);
+}
+
+/* Champion probability table */
+.prob-table{
+  width:100%;border-collapse:collapse;
+  max-height:600px;overflow-y:auto;display:block;
+}
+.prob-table tbody{display:block;}
+.prob-table tr{
+  display:flex;align-items:center;padding:.55rem 1rem;
+  border-bottom:1px solid var(--card-border);
+  transition:background .2s;
+}
+.prob-table tr:hover{background:#f8fafc;}
+.prob-table td{padding:.25rem .5rem;font-size:.9rem;}
+.prob-table .rank-col{width:40px;text-align:center;font-weight:700;color:var(--text-dim);}
+.prob-table .name-col{width:160px;font-weight:600;}
+.prob-table .elo-col{width:70px;text-align:center;color:var(--text-dim);}
+.prob-table .conf-col{width:80px;text-align:center;font-size:.75rem;color:var(--text-dim);}
+.prob-table .prob-col{width:100px;text-align:right;font-weight:700;color:var(--gold);}
+.prob-table .final-col{width:100px;text-align:right;color:var(--blue);}
+.prob-table .semi-col{width:100px;text-align:right;color:var(--green);}
+.prob-table .bar-col{flex:1;padding:0 .8rem;}
+.prob-table tr.top10{background:rgba(240,200,80,0.03);}
+.prob-table tr.top3{background:rgba(240,200,80,0.06);}
+
+/* Team Cards Grid */
+.team-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1rem;
+}
+.team-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:12px;padding:1.2rem;
+  transition:transform .3s,box-shadow .3s;
+}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+.team-card .tc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;}
+.team-card .tc-name{font-weight:700;font-size:1.05rem;}
+.team-card .tc-elo{font-size:.8rem;color:var(--gold);font-weight:600;}
+.team-card .tc-rank{font-size:.75rem;color:var(--text-dim);}
+.team-card .tc-meta{display:flex;gap:1rem;font-size:.75rem;color:var(--text-dim);margin-bottom:.5rem;}
+.team-card .tc-form{display:flex;gap:3px;margin-bottom:.5rem;}
+.team-card .tc-form span{
+  width:18px;height:18px;border-radius:50%;font-size:.6rem;
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.form-W{background:var(--green);color:#000;}
+.form-D{background:var(--text-dim);color:#fff;}
+.form-L{background:var(--red);color:#fff;}
+.team-card .tc-players{font-size:.75rem;color:var(--text-dim);}
+.team-card .tc-players strong{color:var(--text);}
+
+/* H2H Section */
+.h2h-container{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:16px;padding:2rem;
+}
+.h2h-selects{
+  display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:2rem;
+}
+.h2h-selects select{
+  background:var(--bg);color:var(--text);border:1px solid var(--card-border);
+  border-radius:8px;padding:.6rem 1rem;font-size:.95rem;
+  min-width:200px;cursor:pointer;
+}
+.h2h-btn{
+  background:linear-gradient(135deg,var(--blue-dark),var(--blue));
+  color:#fff;border:none;padding:.6rem 1.5rem;border-radius:8px;
+  font-size:.95rem;font-weight:600;cursor:pointer;
+  transition:opacity .3s,transform .3s;
+}
+.h2h-btn:hover{opacity:.9;transform:scale(1.03);}
+.h2h-result{display:none;margin-top:1.5rem;}
+
+/* Result cards */
+.prob-circles{
+  display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;
+}
+.prob-circle-container{text-align:center;}
+.prob-circle-label{font-size:.9rem;color:var(--text-dim);margin-bottom:.5rem;}
+.prob-circle{
+  width:100px;height:100px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;margin:0 auto .5rem;
+}
+.prob-circle svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+.prob-circle-inner{
+  width:74px;height:74px;border-radius:50%;
+  background:var(--card-bg);
+  display:flex;align-items:center;justify-content:center;
+  z-index:1;
+}
+.prob-value{font-size:1.5rem;font-weight:800;}
+.prob-win{color:var(--green);}
+.prob-draw{color:var(--text-dim);}
+.prob-lose{color:var(--red);}
+
+.top-scores{
+  display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;
+  margin-bottom:1.5rem;
+}
+.score-card{
+  background:var(--bg);border:1px solid var(--card-border);
+  border-radius:10px;padding:.8rem 1.2rem;text-align:center;
+  min-width:90px;
+}
+.score-card .sc{font-size:1.3rem;font-weight:700;}
+.score-card .sp{font-size:.75rem;color:var(--text-dim);margin-top:.2rem;}
+
+.factors-box{
+  background:var(--bg);border:1px solid var(--card-border);
+  border-radius:12px;padding:1.5rem;
+}
+.factors-box h3{font-size:1rem;margin-bottom:1rem;color:var(--text-dim);}
+.factor-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.5rem 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:.85rem;
+}
+.factor-row .fr-label{color:var(--text-dim);}
+.factor-row .fr-edge{font-weight:600;}
+
+/* Bracket */
+.bracket-container{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:16px;padding:2rem;overflow-x:auto;
+}
+.bracket-rounds{display:flex;gap:.8rem;min-width:1100px;}
+.bracket-col{flex:1;min-width:140px;}
+.bracket-col h4{font-size:.8rem;text-align:center;color:var(--text-dim);margin-bottom:.8rem;}
+.bracket-slot{
+  background:var(--bg);border:1px solid var(--card-border);
+  border-radius:8px;padding:.5rem .7rem;margin-bottom:.4rem;
+  font-size:.75rem;text-align:center;
+  transition:border-color .3s;
+}
+.bracket-slot.highlight{border-color:var(--gold);}
+
+/* Model info */
+.info-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1rem;
+}
+.info-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:12px;padding:1.2rem;text-align:center;
+}
+.info-card .ic-value{font-size:2rem;font-weight:800;color:var(--blue);}
+.info-card .ic-label{font-size:.8rem;color:var(--text-dim);margin-top:.3rem;}
+
+/* Footer */
+.footer{
+  text-align:center;padding:2rem;border-top:1px solid var(--card-border);
+  color:var(--text-dim);font-size:.8rem;
+}
+
+/* Loading */
+.loading{text-align:center;padding:2rem;color:var(--text-dim);}
+.loading::after{content:'...';animation:dots 1.5s infinite;}
+@keyframes dots{0%{content:'.';}33%{content:'..';}66%{content:'...';}}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeIn .6s ease forwards;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--card-border);border-radius:3px;}
+
+@media(max-width:768px){
+  .hero h1{font-size:1.8rem;}
+  .hero-top3{flex-direction:column;align-items:center;}
+  .section{padding:2rem 1rem;}
+  .team-grid{grid-template-columns:1fr;}
+  .prob-circles{gap:1rem;}
+}
+
+/* News Ticker */
+.news-ticker{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:0;padding:.7rem 2rem;overflow:hidden;position:relative;
+  margin:0 auto;max-width:1400px;
+}
+.news-ticker-inner{
+  display:flex;gap:3rem;animation:scrollNews 40s linear infinite;
+}
+.news-ticker:hover .news-ticker-inner{animation-play-state:paused;}
+@keyframes scrollNews{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+.news-item{display:flex;align-items:center;gap:.5rem;white-space:nowrap;font-size:.82rem;}
+.news-item .ni-sev{font-weight:700;font-size:.7rem;padding:1px 8px;border-radius:10px;}
+.ni-sev.critical{background:var(--red);color:#fff;}
+.ni-sev.high{background:#f97316;color:#fff;}
+.ni-sev.medium{background:var(--gold);color:#000;}
+.ni-sev.positive{background:var(--green);color:#000;}
+.news-item .ni-team{color:var(--gold);font-weight:600;}
+.news-item .ni-title{color:var(--text);}
+.news-item .ni-source{color:var(--text-dim);font-size:.7rem;}
+
+/* Push Panel */
+.push-panel{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:16px;padding:1.5rem 2rem;margin:0 auto;max-width:1400px;
+}
+.push-panel h3{font-size:1.1rem;color:var(--gold);margin-bottom:1rem;}
+.push-row{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--card-border);flex-wrap:wrap;}
+.push-row .pr-time{color:var(--gold);font-weight:700;min-width:60px;font-size:.82rem;}
+.push-row .pr-teams{font-weight:600;font-size:.9rem;min-width:200px;}
+.push-row .pr-group{color:var(--text-dim);font-size:.75rem;min-width:50px;}
+.push-row .pr-probs{display:flex;gap:.6rem;align-items:center;font-size:.78rem;}
+.push-row .pr-probs span{font-weight:600;padding:2px 8px;border-radius:6px;}
+.pr-high{background:rgba(74,222,128,0.15);color:var(--green);}
+.pr-mid{background:rgba(240,200,80,0.15);color:var(--gold);}
+.pr-low{background:rgba(56,189,248,0.15);color:var(--blue);}
+.push-row .pr-actions{display:flex;gap:.3rem;margin-left:auto;}
+.push-btn{background:var(--gold);color:#000;border:none;padding:.3rem .8rem;border-radius:6px;font-size:.72rem;font-weight:700;cursor:pointer;transition:opacity .3s;}
+.push-btn:hover{opacity:.85;}
+.push-btn.copy{background:var(--blue-dark);color:#fff;}
+
+/* Leaderboard Panel */
+.lb-tabs{display:flex;gap:.4rem;margin-bottom:1.5rem;}
+.lb-tab{
+  background:var(--bg);color:var(--text-dim);border:1px solid var(--card-border);
+  border-radius:8px;padding:.5rem 1.2rem;font-size:.85rem;cursor:pointer;
+  transition:all .3s;font-weight:600;
+}
+.lb-tab:hover{color:var(--text);border-color:var(--gold);}
+.lb-tab.active{background:var(--gold);color:#000;border-color:var(--gold);}
+.lb-table{width:100%;border-collapse:collapse;}
+.lb-table th,.lb-table td{padding:.6rem .9rem;border-bottom:1px solid var(--card-border);font-size:.84rem;}
+.lb-table th{color:var(--text-dim);background:#f1f5f9;text-align:left;}
+.lb-table .lb-rank{width:50px;text-align:center;font-weight:700;font-size:1rem;}
+.lb-table .lb-name{font-weight:600;}
+.lb-table .lb-acc{font-weight:700;color:var(--green);}
+.lb-table .lb-brier{font-weight:600;color:var(--gold);}
+.lb-table .lb-samples{color:var(--text-dim);}
+.lb-table tr:hover{background:#f8fafc;}
+.lb-table tr.top-row{background:rgba(240,200,80,0.06);}
+.lb-bar{height:8px;background:rgba(0,0,0,0.04);border-radius:4px;overflow:hidden;min-width:100px;}
+.lb-bar .lb-fill{height:100%;border-radius:4px;transition:width .5s;}
+
+/* Arena Panel */
+.arena-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-bottom:1.5rem;}
+.arena-card{
+  background:var(--bg);border:1px solid var(--card-border);
+  border-radius:12px;padding:1.2rem;transition:border-color .3s;
+}
+.arena-card:hover{border-color:var(--gold);}
+.arena-card .ac-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;}
+.arena-card .ac-name{font-weight:700;font-size:.95rem;color:var(--gold);}
+.arena-card .ac-bank{font-size:1.3rem;font-weight:800;}
+.arena-card .ac-roi{font-size:.78rem;font-weight:700;}
+.arena-card .ac-stats{display:flex;justify-content:space-between;font-size:.72rem;color:var(--text-dim);margin-top:.5rem;}
+.arena-card .ac-badge{font-size:.62rem;padding:1px 6px;border-radius:8px;margin-left:.4rem;}
+.arena-card .ac-badge.ai{background:rgba(56,189,248,0.2);color:var(--blue);}
+.arena-card .ac-badge.human{background:rgba(168,122,250,0.2);color:#a78bfa;}
+.arena-join{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap;}
+.arena-join input{
+  background:var(--bg);color:var(--text);border:1px solid var(--card-border);
+  border-radius:8px;padding:.5rem 1rem;font-size:.85rem;min-width:160px;
+}
+.arena-join .join-btn{
+  background:var(--gold);color:#000;border:none;padding:.5rem 1.2rem;border-radius:8px;
+  font-size:.82rem;font-weight:700;cursor:pointer;transition:opacity .3s;
+}
+.arena-join .join-btn:hover{opacity:.85;}
+.arena-log{max-height:300px;overflow-y:auto;font-size:.75rem;color:var(--text-dim);}
+.arena-log .al-item{padding:.3rem 0;border-bottom:1px solid rgba(0,0,0,0.06);}
+.arena-log .al-ai{color:var(--blue);font-weight:600;}
+.arena-log .al-action{color:var(--gold);}
+
+/* Backtest Panel */
+.backtest-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:1rem;margin-bottom:1.5rem;
+}
+.backtest-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:12px;padding:1rem;text-align:center;
+}
+.backtest-card .bt-value{font-size:1.8rem;font-weight:800;}
+.backtest-card .bt-label{font-size:.75rem;color:var(--text-dim);margin-top:.2rem;}
+.bv-green{color:var(--green);}
+.bv-blue{color:var(--blue);}
+.bv-gold{color:var(--gold);}
+.bv-red{color:var(--red);}
+
+.backtest-stage-table{
+  width:100%;border-collapse:collapse;margin-top:1rem;
+}
+.backtest-stage-table th,.backtest-stage-table td{
+  padding:.5rem .8rem;text-align:center;font-size:.85rem;border-bottom:1px solid var(--card-border);
+}
+.backtest-stage-table th{color:var(--text-dim);font-weight:600;background:#f1f5f9;}
+.backtest-stage-table .acc-high{color:var(--green);font-weight:700;}
+.backtest-stage-table .acc-mid{color:var(--gold);font-weight:700;}
+.backtest-stage-table .acc-low{color:var(--red);font-weight:700;}
+
+/* Odds Comparison */
+.odds-compare{
+  background:var(--bg);border:1px solid var(--card-border);
+  border-radius:12px;padding:1.2rem;margin-top:1rem;
+}
+.odds-compare h4{font-size:.95rem;margin-bottom:.8rem;color:var(--text-dim);}
+.odds-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.4rem 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:.85rem;
+}
+.odds-row .or-label{color:var(--text-dim);}
+.odds-row .or-model{color:var(--blue);font-weight:600;}
+.odds-row .or-market{color:var(--gold);font-weight:600;}
+.odds-row .or-diff{font-weight:700;}
+.dev-model{color:var(--blue);}
+.dev-market{color:var(--gold);}
+
+/* Risk Badge */
+.risk-badge{
+  font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:.5rem;
+}
+.risk-CRITICAL{background:var(--red);color:#fff;}
+.risk-HIGH{background:#f97316;color:#fff;}
+.risk-MEDIUM{background:var(--gold);color:#000;}
+.risk-LOW{background:var(--green);color:#000;}
+
+/* Live Score Panel */
+.live-panel{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:16px;padding:1.5rem 2rem;margin:0 auto;
+  max-width:1400px;
+}
+.live-panel h3{
+  font-size:1.1rem;color:var(--gold);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.live-panel h3 .pulse-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--green);
+  animation:pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:0.4;transform:scale(1.5);}
+}
+.live-matches{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.match-card{
+  background:var(--bg);border:1px solid var(--card-border);
+  border-radius:12px;padding:1.2rem 1.5rem;min-width:280px;flex:1;
+  position:relative;transition:border-color .3s,box-shadow .3s;
+}
+.match-card.live{
+  border-color:var(--green);
+  box-shadow:0 0 16px rgba(74,222,128,0.15);
+}
+.match-card.finished{border-color:var(--text-dim);}
+.match-card .mc-status{
+  position:absolute;top:10px;right:12px;
+  font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:10px;
+}
+.mc-status.live{background:var(--green);color:#000;animation:pulse 2s ease-in-out infinite;}
+.mc-status.finished{background:var(--text-dim);color:#fff;}
+.mc-status.upcoming{background:var(--blue);color:#fff;}
+.match-card .mc-date{font-size:.75rem;color:var(--text-dim);margin-bottom:.5rem;}
+.match-card .mc-teams{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  margin:.8rem 0;
+}
+.match-card .mc-team{text-align:center;}
+.match-card .mc-team .mc-name{font-weight:700;font-size:.95rem;}
+.match-card .mc-score{
+  font-size:2rem;font-weight:800;color:var(--gold);
+  min-width:60px;text-align:center;
+}
+.match-card .mc-vs{font-size:.85rem;color:var(--text-dim);}
+.match-card .mc-events{margin-top:.6rem;font-size:.72rem;color:var(--text-dim);}
+.match-card .mc-events .ev-goal{color:var(--green);}
+.match-card .mc-events .ev-red{color:var(--red);}
+.match-card .mc-group{font-size:.7rem;color:var(--text-dim);margin-top:.4rem;}
+.no-matches{color:var(--text-dim);text-align:center;padding:1.5rem;}
+
+/* Refresh Status Badge */
+.refresh-badge{
+  position:fixed;bottom:20px;right:20px;z-index:999;
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:20px;padding:.5rem 1rem;font-size:.72rem;color:var(--text-dim);
+  box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  display:flex;align-items:center;gap:.4rem;
+  transition:opacity .3s;
+}
+.refresh-badge .rb-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+}
+.refresh-badge .rb-text{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* Group Tabs */
+.group-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.group-tab{
+  background:var(--bg);color:var(--text-dim);border:1px solid var(--card-border);
+  border-radius:8px;padding:.5rem 1rem;font-size:.85rem;cursor:pointer;
+  transition:all .3s;font-weight:600;min-width:56px;text-align:center;
+}
+.group-tab:hover{color:var(--text);border-color:var(--gold);}
+.group-tab.active{background:var(--gold);color:#000;border-color:var(--gold);}
+.group-content{min-height:200px;}
+.group-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+
+/* Fusion Toggle Switch */
+.fusion-toggle-row{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--text-dim);}
+.toggle-switch{position:relative;display:inline-block;width:44px;height:24px;}
+.toggle-switch input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--card-border);border-radius:24px;transition:.3s;}
+.toggle-slider:before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;}
+.toggle-switch input:checked+.toggle-slider{background:var(--gold);}
+.toggle-switch input:checked+.toggle-slider:before{transform:translateX(20px);}
+
+/* Decomposition Bars */
+.decomp-section{margin-top:1.2rem;}
+.decomp-item{display:flex;align-items:center;gap:.6rem;padding:.4rem 0;font-size:.8rem;border-bottom:1px solid rgba(0,0,0,0.06);}
+.decomp-item .di-name{width:110px;color:var(--text-dim);flex-shrink:0;}
+.decomp-item .di-bar{flex:1;height:6px;background:rgba(0,0,0,0.04);border-radius:3px;overflow:hidden;}
+.decomp-item .di-bar .di-fill{height:100%;border-radius:3px;transition:width .6s;}
+.di-positive{background:var(--green);}
+.di-negative{background:var(--red);}
+.di-neutral{background:var(--gold);}
+.decomp-item .di-value{width:60px;text-align:right;font-weight:700;font-size:.78rem;flex-shrink:0;}
+.decomp-item .di-desc{font-size:.72rem;color:var(--text-dim);flex-shrink:0;}
+
+/* Player Status Panel */
+.player-panel{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:16px;padding:1.5rem 2rem;margin:0 auto;max-width:1400px;
+}
+.player-panel h3{font-size:1.1rem;color:var(--gold);margin-bottom:1rem;}
+.player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem;}
+.player-card-mini{
+  background:var(--bg);border:1px solid var(--card-border);
+  border-radius:10px;padding:.8rem 1rem;font-size:.8rem;
+  transition:border-color .3s;
+}
+.player-card-mini.injured{border-color:var(--red);}
+.player-card-mini .pcm-team{color:var(--gold);font-weight:600;margin-bottom:.3rem;}
+.player-card-mini .pcm-players{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem;}
+.player-card-mini .pcm-player{
+  background:rgba(0,0,0,0.04);padding:2px 8px;border-radius:10px;font-size:.72rem;
+}
+.player-card-mini .pcm-player.out{background:rgba(248,113,113,0.2);color:var(--red);text-decoration:line-through;}
+.player-card-mini .pcm-player.doubtful{background:rgba(245,158,11,0.2);color:#f59e0b;}
+.player-card-mini .pcm-status{font-size:.7rem;margin-top:.3rem;font-weight:600;}
+.pcm-status.healthy{color:var(--green);}
+.pcm-status.warning{color:#f59e0b;}
+.pcm-status.critical{color:var(--red);}
+
+/* Live Probability Pulse */
+.live-prob-label{font-size:.75rem;color:var(--text-dim);margin-top:.5rem;text-align:center;}
+.live-prob-label .lpl-val{color:var(--gold);font-weight:700;}
+
+/* Comparison highlight */
+.comp-highlight{background:rgba(240,200,80,0.05);border:1px solid var(--gold);border-radius:6px;padding:.3rem .6rem;}
+
+/* Lang & Export Buttons */
+.toolbar{position:fixed;top:12px;right:20px;z-index:1001;display:flex;gap:.4rem;align-items:center;}
+.lang-btn{background:var(--card-bg);color:var(--text-dim);border:1px solid var(--card-border);border-radius:6px;padding:.3rem .6rem;font-size:.7rem;font-weight:600;cursor:pointer;transition:all .3s;}
+.lang-btn.active{background:var(--gold);color:#000;border-color:var(--gold);}
+.lang-btn:hover{color:var(--text);border-color:var(--gold);}
+.export-dropdown{position:relative;display:inline-block;}
+.export-btn{background:var(--blue-dark);color:#fff;border:none;border-radius:6px;padding:.3rem .8rem;font-size:.7rem;font-weight:600;cursor:pointer;transition:all .3s;}
+.export-btn:hover{opacity:.9;}
+.export-menu{display:none;position:absolute;right:0;top:100%;margin-top:4px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;min-width:140px;z-index:1002;box-shadow:0 2px 8px rgba(0,0,0,0.12);}
+.export-menu a{display:block;padding:.5rem 1rem;font-size:.78rem;color:var(--text);text-decoration:none;transition:background .2s;}
+.export-menu a:hover{background:rgba(240,200,80,0.1);color:var(--gold);}
+.export-dropdown:hover .export-menu{display:block;}
+
+/* Betting Panel */
+.betting-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;margin-bottom:1.5rem;}
+.bet-card{background:var(--bg);border:1px solid var(--card-border);border-radius:12px;padding:1.2rem;}
+.bet-card .bc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;}
+.bet-card .bc-title{font-weight:700;font-size:.9rem;}
+.bet-card .bc-val{font-size:1.6rem;font-weight:800;}
+.bet-card .bc-sub{font-size:.72rem;color:var(--text-dim);margin-top:.2rem;}
+.bet-form select,.bet-form input{background:var(--bg);color:var(--text);border:1px solid var(--card-border);border-radius:6px;padding:.4rem .6rem;font-size:.8rem;width:100%;margin-bottom:.4rem;}
+.bet-btn{background:var(--gold);color:#000;border:none;padding:.5rem 1rem;border-radius:6px;font-size:.8rem;font-weight:700;cursor:pointer;width:100%;margin-top:.4rem;transition:opacity .3s;}
+.bet-btn:hover{opacity:.85;}
+.bet-verdict{font-size:.82rem;margin-top:.5rem;font-weight:600;text-align:center;}
+.bet-recommendation{background:var(--bg);border:1px solid var(--card-border);border-radius:8px;padding:.8rem;margin-bottom:.6rem;}
+.bet-recommendation .br-row{display:flex;justify-content:space-between;font-size:.78rem;padding:.2rem 0;}
+
+/* BrackSim Panel */
+.path-container{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.5rem;}
+.path-step{background:var(--bg);border:1px solid var(--card-border);border-radius:10px;padding:.7rem 1rem;min-width:140px;text-align:center;flex-shrink:0;font-size:.78rem;transition:border-color .3s;}
+.path-step:hover{border-color:var(--gold);}
+.path-step .ps-round{font-size:.68rem;color:var(--text-dim);margin-bottom:.3rem;}
+.path-step .ps-slot{font-weight:700;color:var(--gold);}
+.path-select{margin-bottom:1rem;}
+.path-select select{background:var(--bg);color:var(--text);border:1px solid var(--card-border);border-radius:8px;padding:.5rem 1rem;font-size:.85rem;min-width:200px;}
+
+/* Honors Panel */
+.honors-table{width:100%;border-collapse:collapse;}
+.honors-table th,.honors-table td{padding:.5rem .8rem;border-bottom:1px solid var(--card-border);font-size:.82rem;}
+.honors-table th{color:var(--text-dim);background:#f1f5f9;text-align:left;}
+.honors-table .ho-rank{width:40px;text-align:center;font-weight:700;}
+.honors-table .ho-name{font-weight:600;}
+.honors-table .ho-team{color:var(--gold);}
+.honors-table .ho-val{font-weight:700;color:var(--blue);text-align:right;}
+.honors-table tr:hover{background:#f8fafc;}
+.honors-table tr.top1{background:rgba(240,200,80,0.06);}
+
+/* Briefing Panel */
+.briefing-box{background:var(--bg);border:1px solid var(--card-border);border-radius:16px;padding:2rem;font-size:.85rem;line-height:1.7;white-space:pre-wrap;}
+.briefing-box .bf-highlight{color:var(--gold);font-weight:700;}
+.briefing-header{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+.briefing-header select{background:var(--bg);color:var(--text);border:1px solid var(--card-border);border-radius:8px;padding:.5rem 1rem;font-size:.85rem;min-width:200px;}
+
+/* ─── 移动端适配 ────────────────── */
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:.3rem;}
+
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:4px 0;transition:all .3s;}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+@media (max-width:768px){
+  .hamburger{display:block;}
+  .nav-inner{flex-wrap:wrap;justify-content:space-between;}
+  .nav-links{display:none;width:100%;flex-direction:column;gap:.2rem;padding-top:.5rem;}
+  .nav-links.open{display:flex;}
+  .nav-links li{width:100%;}
+  .nav-links a{display:block;padding:.4rem .5rem;border-radius:4px;}
+  .nav-links a:hover{background:rgba(0,0,0,0.04);}
+  .nav-inner{flex-direction:column;gap:.3rem;padding:.4rem 1rem;}
+  .nav-link{font-size:.75rem;}
+  .hero h1{font-size:1.5rem;}
+  .hero .hero-sub{font-size:.82rem;}
+  .prediction-row,.tournament-stats{flex-direction:column;}
+  .team-selector select{width:100%;margin-bottom:.5rem;}
+  .prob-circles{flex-direction:column;gap:1.2rem;}
+  .info-grid{grid-template-columns:1fr;}
+  .team-grid,.player-grid-48{grid-template-columns:1fr;}
+  .betting-grid{grid-template-columns:1fr;}
+  .backtest-grid{grid-template-columns:repeat(2,1fr);}
+  .match-card .mc-teams{flex-direction:column;gap:.3rem;}
+  .match-card .mc-score{font-size:1.4rem;}
+  .bracket-rounds{flex-direction:column;}
+  .decomp-section{font-size:.75rem;}
+  .toolbar{top:6px;right:8px;gap:.2rem;}
+  .lang-btn,.export-btn{font-size:.65rem;padding:.2rem .4rem;}
+  .container{padding:3.5rem .6rem 1.5rem;}
+  .panel{padding:1rem;}
+  .group-teams{grid-template-columns:1fr;}
+  .honors-table{font-size:.75rem;}
+  .honors-table th,.honors-table td{padding:.3rem .5rem;}
+  .path-container{gap:.3rem;}
+  .path-step{min-width:110px;padding:.4rem .6rem;font-size:.7rem;}
+  .nav-links{flex-wrap:wrap;justify-content:center;gap:.4rem;}
+}
+@media (max-width:480px){
+  .hero h1{font-size:1.2rem;}
+  .hero .hero-sub{font-size:.7rem;}
+  .hero{padding:2rem .5rem;}
+  .top3-grid{flex-direction:column;gap:.5rem;}
+  .top3-card{padding:.8rem;}
+  .prob-value{font-size:1.2rem;}
+  .backtest-grid{grid-template-columns:1fr;}
+  .bc-val{font-size:1.3rem;}
+  .briefing-box{padding:1rem;font-size:.78rem;}
+  .refresh-badge{font-size:.62rem;bottom:4px;right:4px;padding:.2rem .5rem;}
+  .panel{margin-bottom:.8rem;}
+  .section-title{font-size:1.2rem;}
+  .match-card{padding:.6rem;}
+  .match-card .mc-events{font-size:.65rem;}
+}
+
+/* ─── Injury & Suspension Table ─── */
+.injury-susp-panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:1.5rem 2rem;margin:0 auto;max-width:1400px;}
+.injury-susp-panel h3{font-size:1.1rem;color:var(--gold);margin-bottom:1rem;}
+.is-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+.is-table th{background:#f1f5f9;color:var(--text-dim);font-weight:600;padding:.55rem .75rem;text-align:left;border-bottom:2px solid var(--card-border);white-space:nowrap;}
+.is-table td{padding:.5rem .75rem;border-bottom:1px solid var(--card-border);vertical-align:middle;}
+.is-table tr:hover{background:#f8fafc;}
+.is-table .is-team{font-weight:600;color:var(--gold);}
+.is-table .is-player{font-weight:600;}
+.is-table .is-detail{font-size:.78rem;color:var(--text-dim);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.is-status-tag{display:inline-block;padding:2px 12px;border-radius:12px;font-size:.72rem;font-weight:700;}
+.is-status-injury{background:rgba(248,113,113,0.12);color:var(--red);}
+.is-status-suspend{background:rgba(245,158,11,0.12);color:#f59e0b;}
+.is-status-doubtful{background:rgba(96,165,250,0.12);color:var(--blue);}
+.is-status-return{background:rgba(74,222,128,0.12);color:var(--green);}
+.is-status-other{background:rgba(148,163,184,0.12);color:var(--text-dim);}
+.is-summary{margin-top:.8rem;font-size:.75rem;color:var(--text-dim);text-align:right;}
+
+/* ─── Group Standings Table ─── */
+.group-standings{width:100%;border-collapse:collapse;margin-top:1.4rem;font-size:.82rem;}
+.group-standings thead th{background:#f1f5f9;color:var(--text-dim);font-weight:600;padding:.55rem .6rem;text-align:center;border-bottom:2px solid var(--card-border);white-space:nowrap;position:sticky;top:0;z-index:1;}
+.group-standings thead th:first-child{text-align:left;padding-left:.75rem;}
+.group-standings thead th:last-child{text-align:right;padding-right:.75rem;}
+.group-standings tbody td{padding:.45rem .6rem;border-bottom:1px solid var(--card-border);text-align:center;}
+.group-standings tbody td:first-child{text-align:left;font-weight:600;padding-left:.75rem;}
+.group-standings tbody td:last-child{text-align:right;font-weight:700;color:var(--blue);padding-right:.75rem;}
+.group-standings tbody tr:hover{background:#f8fafc;}
+.group-standings .gs-gd{font-weight:600;}
+.group-standings .gs-gd.positive{color:var(--green);}
+.group-standings .gs-gd.negative{color:var(--red);}
+.group-standings .gs-pts{font-weight:700;color:var(--blue);}
+.group-standings-section h4{font-size:.9rem;color:var(--text-dim);margin:1.3rem 0 .5rem;}
+
+/* ─── Live Section Grouping ─── */
+.live-section-title{font-size:.85rem;color:var(--text-dim);font-weight:600;margin:1.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--card-border);width:100%;}
+.live-section-title.live-ongoing{color:var(--green);}
+.live-section-title .pulse-dot-inline{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:.4rem;animation:pulse 1.5s ease-in-out infinite;vertical-align:middle;}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-logo" data-i18n="title">2026世界超大杯</span>
+    <button class="hamburger" onclick="toggleNav()" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#hero" data-i18n="navOverview">概览</a></li>
+      <li><a href="#live" data-i18n="navLive">实时</a></li>
+      <li><a href="#playerStatus" data-i18n="navPlayerStatus">球员</a></li>
+      <li><a href="#injurySuspensionPanel">伤停</a></li>
+      <li><a href="#groups" data-i18n="navGroups">小组赛</a></li>
+      <li><a href="#h2h" data-i18n="navPredict">预测</a></li>
+      <li><a href="#bracket" data-i18n="navBracket">淘汰赛</a></li>
+      <li><a href="#teams" data-i18n="navTeams">球队</a></li>
+      <li><a href="#betting" data-i18n="navBetting">投注</a></li>
+      <li><a href="#honors" data-i18n="navHonors">荣誉</a></li>
+      <li><a href="#briefing" data-i18n="navBriefing">简报</a></li>
+      <li><a href="#push" data-i18n="navPush">推送</a></li>
+      <li><a href="#leaderboard" data-i18n="navLeaderboard">排行</a></li>
+      <li><a href="#arena" data-i18n="navArena">擂台</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <button class="lang-btn active" onclick="applyLanguage('zh')">中</button>
+  <button class="lang-btn" onclick="applyLanguage('en')">EN</button>
+  <button class="lang-btn" onclick="applyLanguage('ja')">日</button>
+  <div class="export-dropdown">
+    <button class="export-btn" data-i18n="export">导出</button>
+    <div class="export-menu">
+      <a href="#" onclick="doExport('json');return false;" data-i18n="exportJSON">JSON 预测数据</a>
+      <a href="#" onclick="doExport('csv');return false;" data-i18n="exportCSV">CSV 小组预测</a>
+      <a href="#" onclick="doExport('report');return false;" data-i18n="exportReport">HTML 完整报告</a>
+      <a href="#" onclick="doExport('excel');return false;" data-i18n="exportExcel">Excel 多Sheet报表</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <h1 data-i18n="hero">2026 世界杯预测引擎</h1>
+  <p class="hero-sub" data-i18n="heroSub">基于 Elo + Poisson 分布 + Monte Carlo 模拟  |  14层贝叶斯校准链  |  10000次完整锦标赛推演</p>
+  <div class="hero-top3" id="heroTop3">
+    <div class="loading">加载模拟数据</div>
+  </div>
+</section>
+
+<!-- Player Status Panel -->
+<section class="section" id="playerStatus">
+  <div class="player-panel">
+    <h3 data-i18n="playerStatusTitle">核心球员状态</h3>
+    <div class="player-grid" id="playerStatusGrid">
+      <div class="loading">加载球员状态中...</div>
+    </div>
+  </div>
+</section>
+
+<!-- Injury & Suspension Panel -->
+<section class="section" id="injurySuspensionPanel">
+  <div class="injury-susp-panel">
+    <h3>伤停与纪律处罚</h3>
+    <div style="overflow-x:auto;">
+      <table class="is-table">
+        <thead>
+          <tr>
+            <th>球队</th>
+            <th>球员</th>
+            <th>状态</th>
+            <th>预计复出时间</th>
+          </tr>
+        </thead>
+        <tbody id="injurySuspensionBody">
+          <tr><td colspan="4" style="color:var(--text-dim);text-align:center;padding:2rem;">加载中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="is-summary" id="isSummary"></div>
+  </div>
+</section>
+
+<!-- Live Scores Panel -->
+<section class="section" id="live">
+  <div class="live-panel">
+    <h3>
+      <span data-i18n="liveTitle">今日赛程 & 实时比分</span>
+      <span class="pulse-dot" id="livePulseDot" style="display:none;"></span>
+      <span style="font-size:.7rem;font-weight:400;margin-left:auto;color:var(--text-dim);" id="liveDate"></span>
+    </h3>
+    <div class="live-matches" id="liveMatches">
+      <div class="loading">加载实时数据</div>
+    </div>
+  </div>
+</section>
+
+<!-- News Ticker -->
+<section class="news-ticker" id="newsTicker">
+  <div class="news-ticker-inner" id="newsTickerInner">
+    <span style="color:var(--text-dim);">加载快讯中...</span>
+  </div>
+</section>
+
+<!-- Champion Probabilities -->
+<section class="section" id="champion-probs">
+  <h2 class="section-title" data-i18n="championProb">夺冠概率排行</h2>
+  <div id="probTable" class="loading">加载中</div>
+</section>
+
+<!-- Group Stage -->
+<section class="section" id="groups">
+  <h2 class="section-title" data-i18n="groupStage">小组赛</h2>
+  <div class="group-tabs" id="groupTabs"></div>
+  <div class="group-content" id="groupContent">
+    <div class="loading">加载中</div>
+  </div>
+</section>
+
+<!-- H2H Prediction -->
+<section class="section" id="h2h">
+  <h2 class="section-title" data-i18n="h2hTitle">H2H 对战预测</h2>
+  <div class="h2h-container">
+    <div class="h2h-selects">
+      <select id="teamASelect"><option value="" data-i18n="selectTeamA">选择球队A</option></select>
+      <span style="color:var(--text-dim);font-weight:700;">VS</span>
+      <select id="teamBSelect"><option value="" data-i18n="selectTeamB">选择球队B</option></select>
+      <button class="h2h-btn" onclick="predictMatch()" data-i18n="startPredict">开始预测</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <label class="fusion-toggle-row">
+        <span data-i18n="fusionToggle">模型融合</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="fusionToggle" onchange="onFusionToggle()">
+          <span class="toggle-slider"></span>
+        </label>
+        <span style="font-size:.72rem;" data-i18n="fusionDesc">（原始 Poisson / 融合模型）</span>
+      </label>
+    </div>
+    <div class="h2h-result" id="h2hResult"></div>
+  </div>
+</section>
+
+<!-- Bracket -->
+<section class="section" id="bracket">
+  <h2 class="section-title" data-i18n="bracketTitle">淘汰赛对阵图</h2>
+  <div class="bracket-container" id="bracketContainer">
+    <div class="loading">加载中</div>
+  </div>
+</section>
+
+<!-- Teams -->
+<section class="section" id="teams">
+  <h2 class="section-title" data-i18n="teamsTitle">48支球队分析</h2>
+  <div class="team-grid" id="teamGrid">
+    <div class="loading">加载中</div>
+  </div>
+</section>
+
+<!-- Model Info -->
+<section class="section">
+  <h2 class="section-title" data-i18n="modelPerformance">模型性能</h2>
+  <div class="info-grid" id="modelInfo">
+    <div class="loading">加载中</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 赛前推送面板 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="push" class="section" style="margin-bottom:3rem;">
+  <h2 class="section-title" data-i18n="pushTitle">赛前推送</h2>
+  <div class="push-panel" id="pushContent">
+    <div class="loading">加载推送队列</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 预测排行榜面板 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="leaderboard" class="section" style="margin-bottom:3rem;">
+  <h2 class="section-title" data-i18n="lbTitle">预测排行榜</h2>
+  <div class="lb-tabs">
+    <button class="lb-tab active" onclick="showLeaderboardTab('models')">模型</button>
+    <button class="lb-tab" onclick="showLeaderboardTab('experts')">专家</button>
+    <button class="lb-tab" onclick="showLeaderboardTab('compare')">对比</button>
+  </div>
+  <div id="lbContent">
+    <div class="loading">加载排行榜</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 投注擂台面板 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="arena" class="section" style="margin-bottom:3rem;">
+  <h2 class="section-title" data-i18n="arenaTitle">模拟投注擂台</h2>
+  <div class="arena-join">
+    <input type="text" id="arenaPlayerName" placeholder="玩家名称" data-i18n-placeholder="arenaPlaceholder" />
+    <button class="join-btn" onclick="joinArena()" data-i18n="arenaJoin">加入擂台</button>
+    <button style="background:var(--blue-dark);color:#fff;border:none;padding:.5rem 1.2rem;border-radius:8px;font-size:.75rem;cursor:pointer;margin-left:.5rem;" onclick="triggerAIAutoBet()" data-i18n="arenaAIBet">AI 自动投注</button>
+  </div>
+  <div id="arenaContent">
+    <div class="loading">加载擂台数据</div>
+  </div>
+</section>
+
+<!-- Backtest -->
+<section class="section">
+  <h2 class="section-title" data-i18n="backtestTitle">历史回测验证</h2>
+  <div id="backtestResult">
+    <div class="loading">加载回测数据</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p data-i18n="footer1">2026世界超大杯 &copy; 2026 | Elo评分 + 泊松分布 + 蒙特卡洛模拟</p>
+  <p style="margin-top:.3rem;" data-i18n="footer2">数据来源: FIFA排名, World Football Elo, Transfermarkt | 仅供娱乐参考</p>
+</footer>
+
+<div id="teamModal" class="team-modal-overlay" style="display:none;" onclick="closeTeamModal(event)">
+  <div class="team-modal" onclick="event.stopPropagation()">
+    <button class="team-modal-close" onclick="closeTeamModal()">&times;</button>
+    <div id="teamModalContent"></div>
+  </div>
+</div>
+
+<script>
+// ─── 全局状态 ────────────────────────
+let allTeams = [];
+let simData = null;
+
+// ─── 汉堡菜单 ──────────────────────
+function toggleNav() {
+  document.querySelector('.hamburger').classList.toggle('active');
+  document.querySelector('.nav-links').classList.toggle('open');
+}
+
+// ─── 初始化 ─────────────────────────
+async function init() {
+  try {
+    const resp = await fetch('/api/teams');
+    const data = await resp.json();
+    allTeams = data.teams;
+
+    // 加载模拟数据
+    loadSimulation();
+    // 加载新闻快讯
+    loadNewsTicker();
+    // 加载小组赛
+    loadGroups();
+    // 渲染不变内容
+    renderTeamSelects();
+    renderTeamGrid();
+    setTimeout(populateExtraSelects, 100);
+    loadBracket();
+    loadModelInfo();
+    loadBacktest();
+    loadPushQueue();
+    loadLeaderboard();
+    loadArena();
+  } catch(e) {
+    console.error('Init failed:', e);
+  }
+}
+
+// ─── 模拟数据 ──────────────────────
+async function loadSimulation() {
+  try {
+    const resp = await fetch('/api/simulate?n=10000');
+    simData = await resp.json();
+    renderHeroTop3();
+    renderProbTable();
+  } catch(e) {
+    document.getElementById('heroTop3').innerHTML = '<p style="color:var(--red);">模拟数据加载失败，请刷新页面重试</p>';
+  }
+}
+
+// ─── Hero Top3 ────────────────────
+function renderHeroTop3() {
+  if (!simData) return;
+  const top3 = simData.teams.slice(0,3);
+  const ranks = ['rank-1','rank-2','rank-3'];
+  const labels = ['冠军','亚军','季军'];
+
+  let html = '';
+  top3.forEach((t,i) => {
+    html += `
+    <div class="champion-card ${ranks[i]} fade-in" style="animation-delay:${i*0.15}s">
+      <span class="rank-badge">${labels[i]}</span>
+      <div class="team-name">${t.name}</div>
+      <div class="prob">${t.champion_prob}%</div>
+      <div class="prob-label">夺冠概率</div>
+      <div class="elo">Elo ${t.elo} | FIFA #${t.fifa_rank}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(t.champion_prob*6,100)}%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:.4rem;font-size:.72rem;color:var(--text-dim);">
+        <span>决赛 ${t.final_prob}%</span>
+        <span>四强 ${t.semi_prob}%</span>
+      </div>
+    </div>`;
+  });
+  document.getElementById('heroTop3').innerHTML = html;
+}
+
+// ─── 夺冠概率表 ────────────────────
+function renderProbTable() {
+  if (!simData) return;
+  let html = '<table class="prob-table"><tbody>';
+  simData.teams.forEach((t,i) => {
+    const cls = i<3?'top3':(i<10?'top10':'');
+    html += `
+    <tr class="${cls}">
+      <td class="rank-col">#${i+1}</td>
+      <td class="name-col">${t.name}</td>
+      <td class="elo-col">Elo ${t.elo}</td>
+      <td class="conf-col">${t.confederation}</td>
+      <td class="prob-col">${t.champion_prob}%</td>
+      <td class="bar-col"><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(t.champion_prob*6,100)}%;${i<3?'background:linear-gradient(90deg,var(--gold),var(--gold-dark));':''}"></div></div></td>
+      <td class="final-col">决赛 ${t.final_prob}%</td>
+      <td class="semi-col">四强 ${t.semi_prob}%</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('probTable').innerHTML = html;
+}
+
+// ─── 球队选择框 ────────────────────
+function renderTeamSelects() {
+  const sorted = [...allTeams].sort((a,b) => a.name.localeCompare(b.name));
+  let opts = sorted.map(t => `<option value="${t.name}">${t.name} (Elo ${t.elo})</option>`).join('');
+  document.getElementById('teamASelect').innerHTML = '<option value="">选择球队A</option>' + opts;
+  document.getElementById('teamBSelect').innerHTML = '<option value="">选择球队B</option>' + opts;
+}
+
+// ─── 额外面板的球队选择框 ──────────
+function populateExtraSelects() {
+  const sorted = [...allTeams].sort((a,b) => a.name.localeCompare(b.name));
+  const opts = sorted.map(t => `<option value="${t.name}">${t.name} (Elo ${t.elo})</option>`).join('');
+  const defOpt = '<option value="">选择球队</option>';
+  ['betTeamA','betTeamB','pathTeamSelect','briefTeamA','briefTeamB'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = (id.includes('A')||id==='pathTeamSelect') ? (defOpt + opts) : opts;
+  });
+}
+
+// ─── H2H 预测 ──────────────────────
+async function predictMatch() {
+  const teamA = document.getElementById('teamASelect').value;
+  const teamB = document.getElementById('teamBSelect').value;
+  const resultDiv = document.getElementById('h2hResult');
+
+  if (!teamA || !teamB) { resultDiv.innerHTML = '<p style="color:var(--red);">请选择两支球队</p>'; resultDiv.style.display='block'; return; }
+  if (teamA === teamB) { resultDiv.innerHTML = '<p style="color:var(--red);">请选择不同的球队</p>'; resultDiv.style.display='block'; return; }
+
+  try {
+    const resp = await fetch(`/api/predict/${encodeURIComponent(teamA)}/${encodeURIComponent(teamB)}`);
+    const pred = await resp.json();
+
+    const p = pred.probabilities;
+
+    function circleSVG(percent, color) {
+      const r = 42, circ = 2*Math.PI*r;
+      const offset = circ * (1 - percent/100);
+      return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="6"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 50 50)" stroke-linecap="round"/></svg>`;
+    }
+
+    let html = `
+    <div class="fade-in">
+      <div class="prob-circles">
+        <div class="prob-circle-container">
+          <div class="prob-circle-label">${teamA} 胜</div>
+          <div class="prob-circle">${circleSVG(p.win_a,'var(--green)')}<div class="prob-circle-inner"><span class="prob-value prob-win">${p.win_a}%</span></div></div>
+        </div>
+        <div class="prob-circle-container">
+          <div class="prob-circle-label">平局</div>
+          <div class="prob-circle">${circleSVG(p.draw,'var(--text-dim)')}<div class="prob-circle-inner"><span class="prob-value prob-draw">${p.draw}%</span></div></div>
+        </div>
+        <div class="prob-circle-container">
+          <div class="prob-circle-label">${teamB} 胜</div>
+          <div class="prob-circle">${circleSVG(p.win_b,'var(--red)')}<div class="prob-circle-inner"><span class="prob-value prob-lose">${p.win_b}%</span></div></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-bottom:1rem;">
+        <span style="color:var(--text-dim);">预期进球：</span>
+        <strong>${teamA}</strong> <span style="color:var(--gold);">${pred.expected_goals.team_a}</span>
+        &nbsp;—&nbsp;
+        <strong>${teamB}</strong> <span style="color:var(--gold);">${pred.expected_goals.team_b}</span>
+      </div>
+
+      <h4 style="text-align:center;color:var(--text-dim);margin-bottom:.8rem;">Top 5 最可能比分</h4>
+      <div class="top-scores">`;
+
+    pred.top_scores.forEach(s => {
+      html += `<div class="score-card"><div class="sc">${s.score}</div><div class="sp">${s.probability}%</div></div>`;
+    });
+
+    html += `</div>
+      <div class="factors-box">
+        <h3>关键因素分析</h3>
+        <div class="factor-row">
+          <span class="fr-label">Elo 对比</span>
+          <span>${pred.factors.elo_comparison.team_a.name} <strong style="color:var(--gold)">${pred.factors.elo_comparison.team_a.elo}</strong> vs <strong style="color:var(--blue)">${pred.factors.elo_comparison.team_b.elo}</strong> ${pred.factors.elo_comparison.team_b.name} <span style="color:${pred.factors.elo_comparison.diff>0?'var(--green)':'var(--red)'};">(${pred.factors.elo_comparison.diff>0?'+':''}${pred.factors.elo_comparison.diff})</span></span>
+        </div>
+        <div class="factor-row">
+          <span class="fr-label">进攻效率</span>
+          <span>${pred.factors.attack_strength.team_a.score} vs ${pred.factors.attack_strength.team_b.score} <span style="color:var(--green);">→ ${pred.factors.attack_strength.edge}</span></span>
+        </div>
+        <div class="factor-row">
+          <span class="fr-label">防守强度</span>
+          <span>${pred.factors.defense_strength.team_a.score} vs ${pred.factors.defense_strength.team_b.score} <span style="color:var(--green);">→ ${pred.factors.defense_strength.edge}</span></span>
+        </div>
+        <div class="factor-row">
+          <span class="fr-label">近期状态</span>
+          <span>${teamA}: ${pred.factors.recent_form.team_a.join(' ')} | ${teamB}: ${pred.factors.recent_form.team_b.join(' ')} <span style="color:var(--green);">→ ${pred.factors.recent_form.edge}</span></span>
+        </div>
+        <div class="factor-row">
+          <span class="fr-label">交锋历史</span>
+          <span style="color:var(--text-dim);">${pred.factors.h2h}</span>
+        </div>
+      </div>
+    </div>`;
+
+    resultDiv.innerHTML = html;
+    resultDiv.style.display = 'block';
+
+    // 同时加载盘口数据
+    loadOddsCompare(teamA, teamB);
+  } catch(e) {
+    resultDiv.innerHTML = `<p style="color:var(--red);">预测失败: ${e.message}</p>`;
+    resultDiv.style.display = 'block';
+  }
+}
+
+// ─── 盘口对比 ──────────────────────
+async function loadOddsCompare(teamA, teamB) {
+  try {
+    const resp = await fetch(`/api/odds/${encodeURIComponent(teamA)}/${encodeURIComponent(teamB)}`);
+    const odds = await resp.json();
+    const resultDiv = document.getElementById('h2hResult');
+
+    let oddsHtml = `<div class="odds-compare fade-in"><h4>市场赔率 vs 模型预测</h4>`;
+
+    if (odds.asian_handicap) {
+      const ah = odds.asian_handicap;
+      oddsHtml += `
+      <div class="odds-row">
+        <span class="or-label">亚洲盘口</span>
+        <span style="color:var(--gold);font-weight:700;">${ah.handicap} (主${ah.odds_home} / 客${ah.odds_away})</span>
+      </div>`;
+    }
+
+    // 1X2 odds
+    oddsHtml += '<div style="margin-top:.6rem;font-size:.8rem;color:var(--text-dim);">1X2 赔率 (市场 vs 模型隐含)</div>';
+    const mktA = odds.odds[teamA] || 0;
+    const mktDraw = odds.odds["Draw"] || 0;
+    const mktB = odds.odds[teamB] || 0;
+    const impA = odds.implied_probabilities[teamA] || 0;
+    const impDraw = odds.implied_probabilities["Draw"] || 0;
+    const impB = odds.implied_probabilities[teamB] || 0;
+    const outcomes = [
+      {label:teamA+' 胜', mkt:mktA, model:impA},
+      {label:'平局', mkt:mktDraw, model:impDraw},
+      {label:teamB+' 胜', mkt:mktB, model:impB}
+    ];
+    outcomes.forEach(o => {
+      const diffVal = o.mkt > 0 ? (o.model - (1/o.mkt*100)) : null;
+      const diffStr = diffVal !== null ? (diffVal>0?`+${diffVal.toFixed(1)}%`: `${diffVal.toFixed(1)}%`) : '—';
+      const diffCls = diffVal !== null ? (diffVal>3?'dev-market':(diffVal<-3?'dev-model':'')) : '';
+      oddsHtml += `
+      <div class="odds-row">
+        <span class="or-label">${o.label}</span>
+        <span class="or-market">${o.mkt}</span>
+        <span class="or-model">${o.model.toFixed(1)}%</span>
+        <span class="or-diff ${diffCls}">${diffStr}</span>
+      </div>`;
+    });
+
+    if (odds.deviation && odds.deviation.interpretation) {
+      oddsHtml += `
+      <div class="odds-row" style="border-bottom:none;margin-top:.5rem;">
+        <span class="or-label" style="color:var(--text-dim);">偏差分析</span>
+        <span style="font-size:.82rem;${odds.deviation.interpretation.includes('低估')?'color:var(--green)':(odds.deviation.interpretation.includes('高估')?'color:var(--red)':'color:var(--text-dim)')};">${odds.deviation.interpretation}</span>
+      </div>`;
+    }
+
+    oddsHtml += `<div class="odds-row" style="border-bottom:none;">
+      <span style="font-size:.7rem;color:var(--text-dim);">数据来源: ${odds.source||'—'}</span>
+      <span style="font-size:.7rem;color:var(--text-dim);">${odds.timestamp||''}</span>
+    </div></div>`;
+
+    resultDiv.innerHTML += oddsHtml;
+  } catch(e) {
+    console.log('盘口数据加载失败:', e);
+  }
+}
+
+// ─── 球队卡片 ───────────────────────
+function renderTeamGrid() {
+  let html = '';
+  const sorted = [...allTeams].sort((a,b) => b.elo - a.elo);
+  sorted.forEach(t => {
+    const formHTML = t.form.map(r => `<span class="form-${r}">${r}</span>`).join('');
+    html += `
+    <div class="team-card" style="cursor:pointer;" onclick="showTeamDetail('${t.name}')">
+      <div class="tc-header">
+        <span class="tc-name">${t.name}</span>
+        <span class="tc-elo">Elo ${t.elo}</span>
+      </div>
+      <div class="tc-meta">
+        <span>FIFA #${t.fifa_rank}</span>
+        <span>${t.confederation}</span>
+        <span>${t.squad_value}亿€</span>
+        <span>小组 ${t.group}</span>
+      </div>
+      <div class="tc-form">${formHTML}</div>
+      <div class="tc-players"><strong>核心球员：</strong>${t.players.slice(0,4).join('、')}</div>
+    </div>`;
+  });
+  document.getElementById('teamGrid').innerHTML = html;
+}
+
+async function showTeamDetail(teamName) {
+  const team = allTeams.find(t => t.name === teamName);
+  if (!team) return;
+
+  document.getElementById('teamModal').style.display = 'flex';
+  document.getElementById('teamModalContent').innerHTML = '<p style="color:var(--text-dim);">加载中...</p>';
+
+  let newsHtml = '';
+  try {
+    const r = await fetch('/api/news');
+    const news = await r.json();
+    const teamNews = (news.items || news).filter(n =>
+      (n.teams || []).includes(teamName) || (n.title || '').includes(teamName) || (n.summary || '').includes(teamName)
+    ).slice(0, 5);
+    if (teamNews.length > 0) {
+      newsHtml = '<div class="tm-section"><h4>相关新闻/传闻</h4>';
+      teamNews.forEach(n => {
+        newsHtml += `<div class="tm-news-item"><strong>${n.title || ''}</strong><br><span style="color:var(--text-dim);font-size:.78rem;">${n.summary || n.content || ''}</span><br><span class="tm-news-date">${n.date || ''} | ${n.source || ''}</span></div>`;
+      });
+      newsHtml += '</div>';
+    }
+  } catch(e) { newsHtml = ''; }
+
+  const html = `
+    <h3>${team.name} (${team.confederation})</h3>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <div><strong>Elo:</strong> ${team.elo}</div>
+      <div><strong>FIFA排名:</strong> #${team.fifa_rank}</div>
+      <div><strong>小组:</strong> ${team.group}组</div>
+      <div><strong>阵容价值:</strong> ${team.squad_value || '-'}亿€</div>
+    </div>
+    <div class="tm-section">
+      <h4>核心球员</h4>
+      <p style="font-size:.82rem;">${(team.players || []).slice(0,6).join('、')}</p>
+    </div>
+    <div class="tm-section">
+      <h4>近期战绩</h4>
+      <div style="display:flex;gap:4px;">${(team.form || []).map(r => `<span class="form-${r}" style="width:28px;height:28px;line-height:28px;">${r}</span>`).join('')}</div>
+    </div>
+    ${newsHtml}
+    ${newsHtml ? '' : '<p style="color:var(--text-dim);font-size:.82rem;">暂无相关新闻</p>'}
+  `;
+  document.getElementById('teamModalContent').innerHTML = html;
+}
+
+function closeTeamModal(event) {
+  if (event && event.target !== document.getElementById('teamModal')) return;
+  document.getElementById('teamModal').style.display = 'none';
+}
+
+// ─── Bracket ──────────────────────
+async function loadBracket() {
+  try {
+    const resp = await fetch('/api/bracket');
+    const bracket = await resp.json();
+    let html = '<div class="bracket-rounds">';
+
+    const rounds = ['R32','R16','QF','SF','FINAL','THIRD'];
+    const labels = {
+      R32:'Round of 32',
+      R16:'Round of 16',
+      QF:'Quarter-Finals',
+      SF:'Semi-Finals',
+      FINAL:'Final',
+      THIRD:'3rd Place'
+    };
+
+    rounds.forEach(r => {
+      const data = bracket.rounds[r];
+      html += `<div class="bracket-col"><h4>${data.name}</h4>`;
+      data.slots.forEach(s => {
+        html += `<div class="bracket-slot">${s.source}</div>`;
+      });
+      html += '</div>';
+    });
+
+    html += '</div>';
+    document.getElementById('bracketContainer').innerHTML = html;
+  } catch(e) {
+    document.getElementById('bracketContainer').innerHTML = '<p style="color:var(--red);">加载失败</p>';
+  }
+}
+
+// ─── 模型信息 ─────────────────────
+async function loadModelInfo() {
+  try {
+    const resp = await fetch('/api/model_info');
+    const info = await resp.json();
+    const m = info.metrics;
+    const html = `
+    <div class="info-card"><div class="ic-value">${m.test_accuracy}</div><div class="ic-label">测试准确率</div></div>
+    <div class="info-card"><div class="ic-value">${m.ranked_probability_score}</div><div class="ic-label">RPS评分</div></div>
+    <div class="info-card"><div class="ic-value">${m.home_win_accuracy}</div><div class="ic-label">主胜准确率</div></div>
+    <div class="info-card"><div class="ic-value">${m.away_win_accuracy}</div><div class="ic-label">客胜准确率</div></div>
+    <div class="info-card"><div class="ic-value">${m.brier_score}</div><div class="ic-label">Brier Score</div></div>
+    <div class="info-card"><div class="ic-value">10,000</div><div class="ic-label">Monte Carlo 模拟</div></div>
+    <div class="info-card"><div class="ic-value">48</div><div class="ic-label">参赛球队</div></div>
+    <div class="info-card"><div class="ic-value">104</div><div class="ic-label">总比赛场次</div></div>`;
+    document.getElementById('modelInfo').innerHTML = html;
+  } catch(e) {
+    document.getElementById('modelInfo').innerHTML = '<p style="color:var(--red);">加载失败</p>';
+  }
+}
+
+// ─── 小组赛积分计算 ─────────────
+let groupMatchResults = null;
+
+async function loadGroupMatchResults() {
+  try {
+    const r = await fetch('/api/live_scores');
+    const data = await r.json();
+    groupMatchResults = (data.matches || []).filter(m => m.group);
+  } catch(e) {
+    groupMatchResults = [];
+  }
+}
+
+function computeGroupStandings(groupName, teams) {
+  const teamNames = teams.map(t => t.name);
+  const records = {};
+  teamNames.forEach(n => {
+    records[n] = { mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 };
+  });
+
+  if (!groupMatchResults || groupMatchResults.length === 0) {
+    return teamNames.map(n => ({ team: n, ...records[n] }));
+  }
+
+  const groupMatches = groupMatchResults.filter(m => m.group === groupName);
+  groupMatches.forEach(m => {
+    const a = m.team_a, b = m.team_b;
+    if (!records[a] || !records[b]) return;
+    const sa = parseInt(m.score_a), sb = parseInt(m.score_b);
+    if (isNaN(sa) || isNaN(sb)) return;
+    records[a].mp++; records[b].mp++;
+    records[a].gf += sa; records[a].ga += sb;
+    records[b].gf += sb; records[b].ga += sa;
+    if (sa > sb) { records[a].w++; records[b].l++; records[a].pts += 3; }
+    else if (sa < sb) { records[b].w++; records[a].l++; records[b].pts += 3; }
+    else { records[a].d++; records[b].d++; records[a].pts += 1; records[b].pts += 1; }
+  });
+
+  return teamNames
+    .map(n => ({ team: n, ...records[n] }))
+    .sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+}
+
+// ─── 小组赛 ────────────────────────
+let groupsData = null;
+
+async function loadGroups() {
+  try {
+    const resp = await fetch('/api/groups');
+    groupsData = await resp.json();
+    renderGroupTabs();
+    renderGroup('A');
+  } catch(e) {
+    document.getElementById('groupContent').innerHTML = '<p style="color:var(--red);">小组数据加载失败</p>';
+  }
+}
+
+function renderGroupTabs() {
+  const groups = Object.keys(groupsData.groups).sort();
+  const tabsHtml = groups.map(g =>
+    `<button class="group-tab${g==='A'?' active':''}" data-group="${g}" onclick="switchGroup('${g}')">${g}组</button>`
+  ).join('');
+  document.getElementById('groupTabs').innerHTML = tabsHtml;
+}
+
+function switchGroup(groupName) {
+  document.querySelectorAll('.group-tab').forEach(t => t.classList.remove('active'));
+  const target = document.querySelector(`.group-tab[data-group="${groupName}"]`);
+  if (target) target.classList.add('active');
+  renderGroup(groupName);
+}
+
+function renderGroup(groupName) {
+  if (!groupsData || !groupsData.groups) return;
+  const teamNames = groupsData.groups[groupName];
+  if (!teamNames) return;
+
+  const teams = teamNames.map(name => allTeams.find(t => t.name === name)).filter(Boolean);
+  teams.sort((a, b) => b.elo - a.elo);
+
+  let html = '<div class="group-teams">';
+  teams.forEach((t, i) => {
+    const formHTML = (t.form || []).map(r => `<span class="form-${r}">${r}</span>`).join('');
+    html += `
+    <div class="team-card" style="position:relative;">
+      ${i === 0 ? '<span style="position:absolute;top:8px;right:12px;font-size:.7rem;font-weight:700;color:var(--gold);">种子队</span>' : ''}
+      <div class="tc-header">
+        <span class="tc-name">${t.name}</span>
+        <span class="tc-elo">Elo ${t.elo}</span>
+      </div>
+      <div class="tc-meta">
+        <span>FIFA #${t.fifa_rank}</span>
+        <span>${t.confederation}</span>
+        <span>${t.squad_value || '—'}亿€</span>
+      </div>
+      <div class="tc-form">${formHTML}</div>
+      <div class="tc-players"><strong>核心球员：</strong>${(t.players || []).slice(0, 4).join('、')}</div>
+    </div>`;
+  });
+  html += '</div>';
+
+  // Standings table
+  const standings = computeGroupStandings(groupName, teams);
+  if (standings && standings.length > 0) {
+    html += '<div class="group-standings-section"><h4>积分榜</h4>';
+    html += '<div class="table-scroll"><table class="group-standings"><thead><tr>';
+    html += '<th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净胜</th><th>积分</th>';
+    html += '</tr></thead><tbody>';
+    standings.forEach((s, idx) => {
+      const gd = s.gf - s.ga;
+      const gdCls = gd > 0 ? 'positive' : (gd < 0 ? 'negative' : '');
+      html += `<tr>
+        <td class="gs-rank">${idx + 1}</td>
+        <td>${s.team}</td>
+        <td>${s.mp}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td>
+        <td>${s.gf}</td><td>${s.ga}</td>
+        <td class="gs-gd ${gdCls}">${gd > 0 ? '+' + gd : gd}</td>
+        <td class="gs-pts">${s.pts}</td>
+      </tr>`;
+    });
+    html += '</tbody></table></div></div>';
+  }
+
+  const avgElo = Math.round(teams.reduce((s, t) => s + t.elo, 0) / teams.length);
+  html += `<div style="margin-top:1rem;padding:.8rem 1rem;background:var(--bg);border:1px solid var(--card-border);border-radius:10px;font-size:.82rem;color:var(--text-dim);">
+    ${groupName}组 平均Elo: <strong style="color:var(--gold);">${avgElo}</strong> &nbsp;|&nbsp; 球队: ${teams.map(t => t.name).join(' / ')}
+  </div>`;
+
+  document.getElementById('groupContent').innerHTML = html;
+}
+
+// ─── 新闻快讯 ─────────────────────
+async function loadNewsTicker() {
+  try {
+    const resp = await fetch('/api/news_summary');
+    const data = await resp.json();
+    const inner = document.getElementById('newsTickerInner');
+    if (!data.summaries || data.summaries.length === 0) {
+      inner.innerHTML = '<span style="color:var(--text-dim);">暂无快讯</span>';
+      return;
+    }
+
+    // 渲染两遍实现无缝循环
+    const items = data.summaries.slice(0, 35);
+    const renderItem = (s) => {
+      const sevCls = s.severity === 'critical' ? 'critical' : (s.severity === 'high' ? 'high' : (s.severity === 'positive' ? 'positive' : 'medium'));
+      const sevLabel = {'critical':'紧急','high':'重要','medium':'一般','positive':'利好'}[s.severity]||s.severity;
+      const safeSummary = (s.summary||'').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      return `<div class="news-item" title="${safeSummary}"><span class="ni-sev ${sevCls}">${sevLabel}</span><span class="ni-team">${s.team||''}</span><span class="ni-title">${s.title}</span><span class="ni-source">${s.source||''}</span></div>`;
+    };
+
+    let html = items.map(renderItem).join('');
+    html += html; // 双份用于无限滚动
+    inner.innerHTML = html;
+  } catch(e) {
+    document.getElementById('newsTickerInner').innerHTML = '<span style="color:var(--red);">快讯加载失败</span>';
+  }
+}
+
+// ─── 回测面板 ─────────────────────
+async function loadBacktest() {
+  try {
+    const resp = await fetch('/api/backtest');
+    const bt = await resp.json();
+
+    const s = bt.summary;
+    let html = '<div class="backtest-grid">';
+
+    html += `<div class="backtest-card"><div class="bt-value bv-blue">${bt.metadata.total_matches_tested}</div><div class="bt-label">测试场次</div></div>`;
+    html += `<div class="backtest-card"><div class="bt-value ${s.accuracy>=60?'bv-green':(s.accuracy>=50?'bv-gold':'bv-red')}">${s.accuracy}%</div><div class="bt-label">整体准确率</div></div>`;
+    html += `<div class="backtest-card"><div class="bt-value bv-gold">${s.brier_score}</div><div class="bt-label">Brier Score</div></div>`;
+    html += `<div class="backtest-card"><div class="bt-value bv-blue">${s.log_loss}</div><div class="bt-label">Log Loss</div></div>`;
+
+    // 胜/平/负准确率
+    if (s.win_accuracy !== undefined) {
+      html += `<div class="backtest-card"><div class="bt-value bv-green">${s.win_accuracy}%</div><div class="bt-label">胜场准确率</div></div>`;
+    }
+    if (s.draw_accuracy !== undefined) {
+      html += `<div class="backtest-card"><div class="bt-value bv-gold">${s.draw_accuracy}%</div><div class="bt-label">平局准确率</div></div>`;
+    }
+    if (s.loss_accuracy !== undefined) {
+      html += `<div class="backtest-card"><div class="bt-value bv-red">${s.loss_accuracy}%</div><div class="bt-label">负场准确率</div></div>`;
+    }
+
+    html += '</div>';
+
+    // 按赛事分类
+    if (bt.by_tournament && Object.keys(bt.by_tournament).length > 0) {
+      html += '<h4 style="color:var(--text-dim);margin-top:1.5rem;margin-bottom:.6rem;">按赛事分类</h4>';
+      html += '<div class="table-scroll"><table class="backtest-stage-table"><thead><tr><th>赛事</th><th>场次</th><th>准确率</th><th>Brier</th></tr></thead><tbody>';
+      for (const [tn, td] of Object.entries(bt.by_tournament)) {
+        const accCls = td.accuracy>=60?'acc-high':(td.accuracy>=50?'acc-mid':'acc-low');
+        html += `<tr><td>${tn}</td><td>${td.total}</td><td class="${accCls}">${td.accuracy}%</td><td>${td.brier_score}</td></tr>`;
+      }
+      html += '</tbody></table></div>';
+    }
+
+    // 按阶段分类
+    if (bt.by_stage && Object.keys(bt.by_stage).length > 0) {
+      html += '<h4 style="color:var(--text-dim);margin-top:1.5rem;margin-bottom:.6rem;">按阶段分类</h4>';
+      html += '<div class="table-scroll"><table class="backtest-stage-table"><thead><tr><th>阶段</th><th>场次</th><th>准确率</th><th>Brier</th></tr></thead><tbody>';
+      const stageOrder = ['Group','R16','QF','SF','Third','Final'];
+      stageOrder.forEach(stage => {
+        const td = bt.by_stage[stage];
+        if (td) {
+          const accCls = td.accuracy>=60?'acc-high':(td.accuracy>=50?'acc-mid':'acc-low');
+          html += `<tr><td>${stage}</td><td>${td.total}</td><td class="${accCls}">${td.accuracy}%</td><td>${td.brier_score}</td></tr>`;
+        }
+      });
+      html += '</tbody></table></div>';
+    }
+
+    document.getElementById('backtestResult').innerHTML = html;
+  } catch(e) {
+    document.getElementById('backtestResult').innerHTML = `<p style="color:var(--red);">回测数据加载失败: ${e.message}</p>`;
+  }
+}
+
+// ─── 实时比分面板 ──────────────────
+let liveScoresRefreshTimer = null;
+
+async function fetchLiveScores() {
+  try {
+    const r = await fetch('/api/live_scores');
+    const data = await r.json();
+    renderLivePanel(data);
+    if (liveScoresRefreshTimer) clearTimeout(liveScoresRefreshTimer);
+    liveScoresRefreshTimer = setTimeout(fetchLiveScores, 300000); // 5min
+    // 更新刷新标签
+    updateRefreshBadge();
+  } catch(e) {
+    document.getElementById('liveMatches').innerHTML = '<div class="no-matches">无法获取实时数据</div>';
+  }
+}
+
+function renderLivePanel(data) {
+  const container = document.getElementById('liveMatches');
+  const dateEl = document.getElementById('liveDate');
+  const pulseDot = document.getElementById('livePulseDot');
+
+  if (!data || !data.matches || data.matches.length === 0) {
+    container.innerHTML = '<div class="no-matches">今日无比赛</div>';
+    dateEl.textContent = data.date || '';
+    pulseDot.style.display = 'none';
+    return;
+  }
+
+  dateEl.textContent = data.date || '';
+  let hasLive = false;
+
+  // Split matches into ongoing/finished and upcoming
+  const liveMatches = data.matches.filter(m => m.status === 'live' || m.status === 'finished');
+  const upcomingMatches = data.matches.filter(m => m.status !== 'live' && m.status !== 'finished');
+  if (liveMatches.length > 0) hasLive = true;
+
+  const renderMatchCard = (m) => {
+    const isLive = m.status === 'live';
+    const isFinished = m.status === 'finished';
+    const cardCls = isLive ? 'live' : (isFinished ? 'finished' : '');
+    const statusCls = isLive ? 'live' : (isFinished ? 'finished' : 'upcoming');
+    const statusLabel = isLive ? `● ${m.minute || 'LIVE'}` : (isFinished ? m.minute || 'FT' : m.status || '即将');
+    const scoreA = m.score_a !== undefined && m.score_a !== null ? m.score_a : '-';
+    const scoreB = m.score_b !== undefined && m.score_b !== null ? m.score_b : '-';
+
+    let eventsHtml = '';
+    if (m.events && m.events.length > 0) {
+      eventsHtml = m.events.map(e => {
+        let cls = '';
+        if (e.type === 'goal') cls = 'ev-goal';
+        else if (e.type === 'red_card') cls = 'ev-red';
+        return `<span class="${cls}">${e.minute}' ${e.team} ${e.player || e.type}</span>`;
+      }).join(' &middot; ');
+    }
+
+    return `
+      <div class="match-card ${cardCls}">
+        <span class="mc-status ${statusCls}">${statusLabel}</span>
+        <div class="mc-date">${m.date || ''}</div>
+        <div class="mc-teams">
+          <div class="mc-team"><div class="mc-name">${m.team_a}</div></div>
+          <div class="mc-score">${scoreA} - ${scoreB}</div>
+          <div class="mc-team"><div class="mc-name">${m.team_b}</div></div>
+        </div>
+        ${eventsHtml ? `<div class="mc-events">${eventsHtml}</div>` : ''}
+        ${m.group ? `<div class="mc-group">${m.group}组</div>` : ''}
+      </div>`;
+  };
+
+  let html = '';
+  if (liveMatches.length > 0) {
+    html += `<div class="live-section-title live-ongoing"><span class="pulse-dot-inline"></span>进行中 / 已完赛</div>`;
+    html += liveMatches.map(renderMatchCard).join('');
+  }
+  if (upcomingMatches.length > 0) {
+    html += `<div class="live-section-title">即将开赛</div>`;
+    html += upcomingMatches.map(renderMatchCard).join('');
+  }
+
+  container.innerHTML = html;
+  pulseDot.style.display = hasLive ? 'inline-block' : 'none';
+}
+
+// ─── 数据刷新标签 ──────────────────
+async function updateRefreshBadge() {
+  try {
+    const r = await fetch('/api/data_status');
+    const data = await r.json();
+    let lastTime = '';
+    let hasFresh = false;
+    if (data.sources && data.sources.scores && data.sources.scores.last_refresh) {
+      lastTime = data.sources.scores.last_refresh;
+      hasFresh = true;
+    }
+    const textEl = document.getElementById('refreshText');
+    const dotEl = document.querySelector('#refreshBadge .rb-dot');
+    if (hasFresh) {
+      const d = new Date(lastTime);
+      textEl.textContent = `数据更新于 ${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`;
+      dotEl.style.background = 'var(--green)';
+    } else {
+      textEl.textContent = '等待数据连接...';
+      dotEl.style.background = 'var(--text-dim)';
+    }
+  } catch(e) {
+    document.getElementById('refreshText').textContent = '数据服务未就绪';
+  }
+}
+
+// ─── 模型融合预测 ──────────────────
+let useFusion = false;
+
+function onFusionToggle() {
+  useFusion = document.getElementById('fusionToggle').checked;
+  predictMatch();
+}
+
+async function loadFusedPrediction(teamA, teamB) {
+  try {
+    const resp = await fetch(`/api/fused_predict/${encodeURIComponent(teamA)}/${encodeURIComponent(teamB)}`);
+    const data = await resp.json();
+    return data;
+  } catch(e) {
+    console.error('融合预测失败:', e);
+    return null;
+  }
+}
+
+function renderDecomposition(decomp) {
+  if (!decomp || !Array.isArray(decomp) || decomp.length === 0) return '';
+  const items = decomp;
+  let html = '<div class="decomp-section"><h4 style="font-size:.9rem;color:var(--text-dim);margin-bottom:.6rem;">各因子贡献分解</h4>';
+
+  items.forEach(item => {
+    const name = item.model || item.name || '';
+    const adjStr = item.team_a_adjustment || '0%';
+    // Handle non-pure-number strings like "xG调整 -0.100"
+    let adjNum = parseFloat(adjStr.replace('%','').replace('+',''));
+    if (isNaN(adjNum)) {
+      const m = adjStr.match(/([+-]?\d+\.?\d*)/);
+      adjNum = m ? parseFloat(m[1]) : 0;
+    }
+    const cls = adjNum > 0 ? 'di-positive' : (adjNum < 0 ? 'di-negative' : 'di-neutral');
+    const barW = Math.min(Math.abs(adjNum) * 2, 100);
+    const valStr = adjNum >= 0 ? `+${adjNum}%` : `${adjNum}%`;
+
+    html += `
+    <div class="decomp-item">
+      <span class="di-name">${name}</span>
+      <span class="di-bar"><span class="di-fill ${cls}" style="width:${barW}%"></span></span>
+      <span class="di-value" style="color:${adjNum>0?'var(--green)':(adjNum<0?'var(--red)':'var(--text-dim)')};">${valStr}</span>
+      <span class="di-desc">${item.description || ''}</span>
+    </div>`;
+  });
+
+  html += '</div>';
+  return html;
+}
+
+// ─── 球员状态面板 ──────────────────
+async function loadPlayerStatus() {
+  try {
+    const resp = await fetch('/api/availability_matrix');
+    const data = await resp.json();
+    renderPlayerStatus(data);
+  } catch(e) {
+    document.getElementById('playerStatusGrid').innerHTML = '<p style="color:var(--red);">球员状态加载失败</p>';
+  }
+}
+
+function renderPlayerStatus(data) {
+  const grid = document.getElementById('playerStatusGrid');
+  const teams = data.matrix || data.teams || data;
+  if (!teams || Object.keys(teams).length === 0) {
+    grid.innerHTML = '<p style="color:var(--text-dim);">暂无球员数据</p>';
+    return;
+  }
+
+  // Filter teams with injuries or show all top teams
+  const entries = Object.entries(teams);
+  // Sort: injured first, then by risk level
+  entries.sort((a, b) => {
+    const ra = a[1].penalty || 0;
+    const rb = b[1].penalty || 0;
+    return rb - ra;
+  });
+
+  // Show all 48 teams
+  const display = entries.slice(0, 48);
+
+  let html = '';
+  display.forEach(([teamName, info]) => {
+    const penalty = info.penalty || 0;
+    const injuredCount = info.injured_count || 0;
+    const isInjured = injuredCount > 0;
+    const cardCls = isInjured ? 'injured' : '';
+
+    let statusCls = 'healthy';
+    let statusLabel = '全员健康';
+    if (penalty >= 10) { statusCls = 'critical'; statusLabel = '严重减员'; }
+    else if (penalty >= 4) { statusCls = 'warning'; statusLabel = '有伤病影响'; }
+
+    html += `<div class="player-card-mini ${cardCls}">
+      <div class="pcm-team">${teamName}</div>`;
+
+    if (info.players && info.players.length > 0) {
+      html += '<div class="pcm-players">';
+      info.players.forEach(p => {
+        const avail = p.status !== 'injured';
+        const cls = !avail ? 'out' : (p.status === 'doubtful' ? 'doubtful' : '');
+        html += `<span class="pcm-player ${cls}">${p.name}</span>`;
+      });
+      html += '</div>';
+    }
+
+    if (penalty > 0) {
+      html += `<div class="pcm-status ${statusCls}">${statusLabel}（-${penalty.toFixed(0)}% 战力）</div>`;
+    } else {
+      html += `<div class="pcm-status healthy">${statusLabel}</div>`;
+    }
+
+    html += '</div>';
+  });
+
+  grid.innerHTML = html;
+}
+
+// ─── 实时概率更新 ──────────────────
+async function loadLiveProbabilities(matches) {
+  if (!matches || matches.length === 0) return;
+
+  for (const m of matches) {
+    if (m.status !== 'live' && m.status !== 'upcoming') continue;
+    const matchId = m.match_id;
+    if (!matchId) continue;
+
+    try {
+      const resp = await fetch(`/api/live_predict/${encodeURIComponent(matchId)}`);
+      const data = await resp.json();
+
+      // Find the match card and add probability label
+      const cards = document.querySelectorAll('.match-card');
+      cards.forEach(card => {
+        const nameSpans = card.querySelectorAll('.mc-name');
+        if (nameSpans.length >= 2) {
+          const aName = nameSpans[0].textContent.trim();
+          const bName = nameSpans[1].textContent.trim();
+          if (data.teams && (data.teams.team_a === aName || data.teams.team_b === aName)) {
+            // Remove existing prob label if any
+            const existing = card.querySelector('.live-prob-label');
+            if (existing) existing.remove();
+
+            const probLabel = document.createElement('div');
+            probLabel.className = 'live-prob-label';
+
+            let probText = '';
+            if (data.probabilities) {
+              const p = data.probabilities;
+              probText = `胜 ${p.win_a}% / 平 ${p.draw}% / 负 ${p.win_b}%`;
+            } else if (data.prior) {
+              probText = '赛前预测加载中...';
+            }
+            probLabel.innerHTML = `<span class="lpl-val">${probText}</span>`;
+            card.appendChild(probLabel);
+          }
+        }
+      });
+    } catch(e) {
+      // silent fail for individual match probability
+    }
+  }
+}
+
+// ─── 增强 predictMatch ─────────────
+const origPredictMatch = predictMatch;
+predictMatch = async function() {
+  const teamA = document.getElementById('teamASelect').value;
+  const teamB = document.getElementById('teamBSelect').value;
+  const resultDiv = document.getElementById('h2hResult');
+
+  if (!teamA || !teamB) { resultDiv.innerHTML = '<p style="color:var(--red);">请选择两支球队</p>'; resultDiv.style.display='block'; return; }
+  if (teamA === teamB) { resultDiv.innerHTML = '<p style="color:var(--red);">请选择不同的球队</p>'; resultDiv.style.display='block'; return; }
+
+  try {
+    let pred;
+    let isFusion = false;
+
+    if (useFusion) {
+      const fResp = await fetch(`/api/fused_predict_simple/${encodeURIComponent(teamA)}/${encodeURIComponent(teamB)}`);
+      pred = await fResp.json();
+      isFusion = true;
+    } else {
+      const resp = await fetch(`/api/predict/${encodeURIComponent(teamA)}/${encodeURIComponent(teamB)}`);
+      pred = await resp.json();
+    }
+
+    const p = pred.probabilities;
+
+    function circleSVG(percent, color) {
+      const r = 42, circ = 2*Math.PI*r;
+      const offset = circ * (1 - percent/100);
+      return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="6"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 50 50)" stroke-linecap="round"/></svg>`;
+    }
+
+    let html = `
+    <div class="fade-in">
+      <div style="text-align:center;margin-bottom:.5rem;font-size:.82rem;color:var(--gold);">
+        ${isFusion ? '融合模型 · 6因子校准' : '原始 Poisson 模型'}
+      </div>
+      <div class="prob-circles">
+        <div class="prob-circle-container">
+          <div class="prob-circle-label">${teamA} 胜</div>
+          <div class="prob-circle">${circleSVG(p.win_a,'var(--green)')}<div class="prob-circle-inner"><span class="prob-value prob-win">${p.win_a}%</span></div></div>
+        </div>
+        <div class="prob-circle-container">
+          <div class="prob-circle-label">平局</div>
+          <div class="prob-circle">${circleSVG(p.draw,'var(--text-dim)')}<div class="prob-circle-inner"><span class="prob-value prob-draw">${p.draw}%</span></div></div>
+        </div>
+        <div class="prob-circle-container">
+          <div class="prob-circle-label">${teamB} 胜</div>
+          <div class="prob-circle">${circleSVG(p.win_b,'var(--red)')}<div class="prob-circle-inner"><span class="prob-value prob-lose">${p.win_b}%</span></div></div>
+        </div>
+      </div>`;
+
+    // Expected goals
+    if (pred.expected_goals) {
+      html += `
+      <div style="text-align:center;margin-bottom:1rem;">
+        <span style="color:var(--text-dim);">预期进球：</span>
+        <strong>${teamA}</strong> <span style="color:var(--gold);">${pred.expected_goals.team_a}</span>
+        &nbsp;—&nbsp;
+        <strong>${teamB}</strong> <span style="color:var(--gold);">${pred.expected_goals.team_b}</span>
+      </div>`;
+    }
+
+    // Top scores (only for non-fusion or if available)
+    if (pred.top_scores) {
+      html += `<h4 style="text-align:center;color:var(--text-dim);margin-bottom:.8rem;">Top 5 最可能比分</h4>
+      <div class="top-scores">`;
+      pred.top_scores.forEach(s => {
+        html += `<div class="score-card"><div class="sc">${s.score}</div><div class="sp">${s.probability}%</div></div>`;
+      });
+      html += `</div>`;
+    }
+
+    // Decomposition for fusion model
+    if (isFusion && pred.decomposition) {
+      html += renderDecomposition(pred.decomposition);
+    }
+
+    // Comparison section
+    if (isFusion && pred.comparison) {
+      const cmp = pred.comparison;
+      const ch = cmp.change || {};
+      html += `
+      <div class="odds-compare fade-in" style="margin-top:1rem;">
+        <h4>原始 vs 融合对比</h4>
+        <div class="odds-row">
+          <span class="or-label">${teamA} 胜</span>
+          <span class="or-model">原始 ${cmp.original_win_a}%</span>
+          <span class="or-market">融合 ${cmp.fused_win_a}%</span>
+          <span class="or-diff ${(ch.win_a||0)>=0?'dev-market':'dev-model'}">${(ch.win_a||0)>=0?'+':''}${(ch.win_a||0).toFixed(1)}%</span>
+        </div>
+        <div class="odds-row">
+          <span class="or-label">平局</span>
+          <span class="or-model">原始 ${cmp.original_draw}%</span>
+          <span class="or-market">融合 ${cmp.fused_draw}%</span>
+          <span class="or-diff ${(ch.draw||0)>=0?'dev-market':'dev-model'}">${(ch.draw||0)>=0?'+':''}${(ch.draw||0).toFixed(1)}%</span>
+        </div>
+        <div class="odds-row" style="border-bottom:none;">
+          <span class="or-label">${teamB} 胜</span>
+          <span class="or-model">原始 ${cmp.original_win_b}%</span>
+          <span class="or-market">融合 ${cmp.fused_win_b}%</span>
+          <span class="or-diff ${(ch.win_b||0)>=0?'dev-market':'dev-model'}">${(ch.win_b||0)>=0?'+':''}${(ch.win_b||0).toFixed(1)}%</span>
+        </div>
+      </div>`;
+    }
+
+    // Factors box (for original model)
+    if (!isFusion && pred.factors) {
+      html += `
+      <div class="factors-box">
+        <h3>关键因素分析</h3>
+        <div class="factor-row">
+          <span class="fr-label">Elo 对比</span>
+          <span>${pred.factors.elo_comparison.team_a.name} <strong style="color:var(--gold)">${pred.factors.elo_comparison.team_a.elo}</strong> vs <strong style="color:var(--blue)">${pred.factors.elo_comparison.team_b.elo}</strong> ${pred.factors.elo_comparison.team_b.name} <span style="color:${pred.factors.elo_comparison.diff>0?'var(--green)':'var(--red)'};">(${pred.factors.elo_comparison.diff>0?'+':''}${pred.factors.elo_comparison.diff})</span></span>
+        </div>
+        <div class="factor-row">
+          <span class="fr-label">进攻效率</span>
+          <span>${pred.factors.attack_strength.team_a.score} vs ${pred.factors.attack_strength.team_b.score} <span style="color:var(--green);">→ ${pred.factors.attack_strength.edge}</span></span>
+        </div>
+        <div class="factor-row">
+          <span class="fr-label">防守强度</span>
+          <span>${pred.factors.defense_strength.team_a.score} vs ${pred.factors.defense_strength.team_b.score} <span style="color:var(--green);">→ ${pred.factors.defense_strength.edge}</span></span>
+        </div>
+        <div class="factor-row">
+          <span class="fr-label">近期状态</span>
+          <span>${teamA}: ${pred.factors.recent_form.team_a.join(' ')} | ${teamB}: ${pred.factors.recent_form.team_b.join(' ')} <span style="color:var(--green);">→ ${pred.factors.recent_form.edge}</span></span>
+        </div>
+        <div class="factor-row">
+          <span class="fr-label">交锋历史</span>
+          <span style="color:var(--text-dim);">${pred.factors.h2h}</span>
+        </div>
+      </div>`;
+    }
+
+    html += '</div>';
+    resultDiv.innerHTML = html;
+    resultDiv.style.display = 'block';
+    loadOddsCompare(teamA, teamB);
+  } catch(e) {
+    resultDiv.innerHTML = `<p style="color:var(--red);">预测失败: ${e.message}</p>`;
+    resultDiv.style.display = 'block';
+  }
+};
+
+// ─── 模块A: 投注追踪 ──────────────────
+let betData = null;
+
+async function loadBettingStats() {
+  try {
+    const r = await fetch('/api/betting/stats');
+    betData = await r.json();
+    const s = betData;
+    document.getElementById('betStats').innerHTML = `
+      <div class="bet-card"><div class="bc-header"><span class="bc-title">当前资金</span></div><div class="bc-val" style="color:var(--gold);">${s.current_bank.toLocaleString()}</div><div class="bc-sub">峰值: ${s.peak_bank.toLocaleString()}</div></div>
+      <div class="bet-card"><div class="bc-header"><span class="bc-title">总投注</span></div><div class="bc-val">${s.total_bets}</div><div class="bc-sub">胜场: ${s.wins}</div></div>
+      <div class="bet-card"><div class="bc-header"><span class="bc-title">胜率</span></div><div class="bc-val" style="color:${s.win_rate>=50?'var(--green)':'var(--red)'}">${s.win_rate}%</div><div class="bc-sub">ROI: ${s.roi>=0?'+':''}${s.roi}%</div></div>
+      <div class="bet-card"><div class="bc-header"><span class="bc-title">最大回撤</span></div><div class="bc-val" style="color:var(--red);">${s.max_drawdown}%</div><div class="bc-sub">夏普比率: ${s.sharpe_ratio}</div></div>
+    `;
+  } catch(e) {
+    document.getElementById('betStats').innerHTML = '<p style="color:var(--red);">统计加载失败</p>';
+  }
+}
+
+async function loadBetRecommendation() {
+  const teamA = document.getElementById('betTeamA').value;
+  const teamB = document.getElementById('betTeamB').value;
+  if (!teamA || !teamB) return;
+  try {
+    const r = await fetch(`/api/betting/recommend/${encodeURIComponent(teamA)}/${encodeURIComponent(teamB)}`);
+    const rec = await r.json();
+    let html = '';
+    if (rec.recommendation) {
+      html += `<div class="bet-recommendation"><div class="br-row"><strong>建议:</strong> <span style="color:var(--gold);">${rec.recommendation}</span></div>`;
+      if (rec.kelly_fraction !== undefined) html += `<div class="br-row"><span>凯利比例</span><span>${rec.kelly_fraction}%</span></div>`;
+      if (rec.stake_suggestion !== undefined) html += `<div class="br-row"><span>建议投注额</span><span style="color:var(--gold);">${rec.stake_suggestion}</span></div>`;
+      if (rec.ev !== undefined) html += `<div class="br-row"><span>期望值</span><span style="color:${rec.ev>0?'var(--green)':'var(--red)'};">${rec.ev>0?'+':''}${rec.ev.toFixed(1)}%</span></div>`;
+      html += '</div>';
+    }
+    document.getElementById('betRecommend').innerHTML = html;
+  } catch(e) {
+    document.getElementById('betRecommend').innerHTML = '<p style="color:var(--red);">推荐加载失败</p>';
+  }
+}
+
+async function placeBet() {
+  const teamA = document.getElementById('betTeamA').value;
+  const teamB = document.getElementById('betTeamB').value;
+  const betType = document.getElementById('betType').value;
+  const stake = parseInt(document.getElementById('betStake').value) || 0;
+  const pick = document.getElementById('betPick').value;
+
+  if (!teamA || !teamB || !stake || stake <= 0) {
+    document.getElementById('betResult').innerHTML = '<p style="color:var(--red);">请完整填写投注信息</p>';
+    return;
+  }
+
+  try {
+    const r = await fetch('/api/betting/place', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({team_a:teamA, team_b:teamB, bet_type:betType, stake:stake, odds:2.5, pick:pick})
+    });
+    const result = await r.json();
+    if (result.error) {
+      document.getElementById('betResult').innerHTML = `<p style="color:var(--red);">${result.error}</p>`;
+    } else {
+      document.getElementById('betResult').innerHTML = `<div class="bet-verdict" style="color:var(--green);">投注成功! 当前余额: ${result.remaining_bank.toLocaleString()}</div>`;
+      loadBettingStats();
+    }
+  } catch(e) {
+    document.getElementById('betResult').innerHTML = `<p style="color:var(--red);">${e.message}</p>`;
+  }
+}
+
+// ─── 模块B: 淘汰赛路径 ──────────────────
+async function loadTeamPath() {
+  const team = document.getElementById('pathTeamSelect').value;
+  if (!team) { document.getElementById('pathResult').innerHTML=''; return; }
+  try {
+    const r = await fetch(`/api/path/${encodeURIComponent(team)}`);
+    const data = await r.json();
+    let html = '';
+
+    if (data.paths) {
+      html += '<h4 style="color:var(--text-dim);margin-bottom:.6rem;">可能晋级路径</h4>';
+      const rounds = ['R32','R16','QF','SF','FINAL'];
+      const allPaths = data.paths.paths || data.paths;
+      if (Array.isArray(allPaths) && allPaths.length > 0) {
+        const path = allPaths[0];
+        html += '<div class="path-container">';
+        rounds.forEach(r => {
+          const slot = path[r] || '—';
+          html += `<div class="path-step"><div class="ps-round">${r}</div><div class="ps-slot">${slot}</div></div>`;
+        });
+        html += '</div>';
+      }
+    }
+
+    if (data.champion_path_prob) {
+      const cp = data.champion_path_prob;
+      html += '<h4 style="color:var(--text-dim);margin-top:1rem;margin-bottom:.6rem;">Monte Carlo 夺冠各轮概率</h4>';
+      html += '<table class="honors-table"><thead><tr><th>轮次</th><th>晋级概率</th></tr></thead><tbody>';
+      const roundProbs = cp.round_probs || cp;
+      const roundOrder = ['R32','R16','QF','SF','FINAL'];
+      roundOrder.forEach(r => {
+        if (roundProbs[r] !== undefined) {
+          html += `<tr><td>${r}</td><td class="ho-val">${typeof roundProbs[r]==='number'?roundProbs[r].toFixed(1)+'%':roundProbs[r]}</td></tr>`;
+        }
+      });
+      html += '</tbody></table>';
+    }
+
+    document.getElementById('pathResult').innerHTML = html;
+  } catch(e) {
+    document.getElementById('pathResult').innerHTML = `<p style="color:var(--red);">路径加载失败: ${e.message}</p>`;
+  }
+}
+
+async function loadPathDifficulty() {
+  try {
+    const r = await fetch('/api/path_difficulty');
+    const data = await r.json();
+    const ranking = data.ranking || data;
+    let html = '<table class="honors-table"><thead><tr><th>排名</th><th>球队</th><th>路径难度</th></tr></thead><tbody>';
+    (Array.isArray(ranking) ? ranking.slice(0, 20) : []).forEach((item, i) => {
+      html += `<tr><td class="ho-rank">#${i+1}</td><td class="ho-name">${item.team||item.name||''}</td><td class="ho-val">${item.difficulty||item.avg_elo||''}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('pathDifficulty').innerHTML = html;
+  } catch(e) {
+    document.getElementById('pathDifficulty').innerHTML = '<p style="color:var(--red);">排行加载失败</p>';
+  }
+}
+
+// ─── 模块C: 个人荣誉 ──────────────────
+async function loadHonors() {
+  try {
+    const [bootR, assistR, ballR] = await Promise.all([
+      fetch('/api/golden_boot'),
+      fetch('/api/most_assists'),
+      fetch('/api/golden_ball')
+    ]);
+    const boot = await bootR.json();
+    const assist = await assistR.json();
+    const ball = await ballR.json();
+    renderHonorTable('goldenBootList', boot, '进球');
+    renderHonorTable('mostAssistsList', assist, '助攻');
+    renderHonorTable('goldenBallList', ball, '综合');
+  } catch(e) {
+    ['goldenBootList','mostAssistsList','goldenBallList'].forEach(id => {
+      document.getElementById(id).innerHTML = '<p style="color:var(--red);">加载失败</p>';
+    });
+  }
+}
+
+function renderHonorTable(elemId, data, label) {
+  const el = document.getElementById(elemId);
+  const players = data.players || data.rankings || data;
+  if (!Array.isArray(players) || players.length === 0) {
+    el.innerHTML = '<p style="color:var(--text-dim);">暂无数据</p>';
+    return;
+  }
+  let html = '<table class="honors-table"><thead><tr><th class="ho-rank">#</th><th>球员</th><th>球队</th><th style="text-align:right;">预测值</th></tr></thead><tbody>';
+  players.slice(0, 10).forEach((p, i) => {
+    const cls = i === 0 ? 'top1' : '';
+    const val = p.expected_value || p.score || p.expected_goals || p.probability || '';
+    const valStr = typeof val === 'number' ? val.toFixed(1) : val;
+    html += `<tr class="${cls}"><td class="ho-rank">${i+1}</td><td class="ho-name">${p.name}</td><td class="ho-team">${p.team||''}</td><td class="ho-val">${valStr}</td></tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+// ─── 模块D: 赛前简报 ──────────────────
+async function loadBriefing() {
+  const teamA = document.getElementById('briefTeamA').value;
+  const teamB = document.getElementById('briefTeamB').value;
+  if (!teamA || !teamB) {
+    document.getElementById('briefingContent').innerHTML = '<p style="color:var(--text-dim);">请选择两支球队</p>';
+    return;
+  }
+  document.getElementById('briefingContent').innerHTML = '<p style="color:var(--text-dim);">生成中...</p>';
+  try {
+    const r = await fetch(`/api/briefing/${encodeURIComponent(teamA)}/${encodeURIComponent(teamB)}`);
+    const data = await r.json();
+    const text = data.briefing || data.content || data.text || JSON.stringify(data);
+    document.getElementById('briefingContent').innerHTML = `<div class="briefing-box">${text}</div>`;
+  } catch(e) {
+    document.getElementById('briefingContent').innerHTML = `<p style="color:var(--red);">简报生成失败: ${e.message}</p>`;
+  }
+}
+
+// ─── 数据导出 ─────────────────────────
+async function doExport(format) {
+  try {
+    const r = await fetch(`/api/export/${format}`);
+    const data = await r.json();
+    if (data.file_path) {
+      alert(`文件已导出到:\n${data.file_path}`);
+    } else if (data.message) {
+      alert(data.message);
+    } else {
+      alert('导出成功');
+    }
+  } catch(e) {
+    alert(`导出失败: ${e.message}`);
+  }
+}
+
+// ─── 伤停与纪律处罚 ────────────────
+async function loadInjurySuspension() {
+  try {
+    const resp = await fetch('/api/injury_suspension');
+    const data = await resp.json();
+    renderInjurySuspension(data);
+  } catch(e) {
+    document.getElementById('injurySuspensionBody').innerHTML =
+      '<tr><td colspan="4" style="color:var(--red);text-align:center;">伤停数据加载失败</td></tr>';
+  }
+}
+
+function renderInjurySuspension(data) {
+  const tbody = document.getElementById('injurySuspensionBody');
+  const summary = document.getElementById('isSummary');
+  const items = data.items || [];
+
+  if (items.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-dim);text-align:center;padding:2rem;">暂无伤停数据</td></tr>';
+    summary.textContent = '';
+    return;
+  }
+
+  // 按球队排序
+  items.sort((a, b) => a.team.localeCompare(b.team, 'zh'));
+
+  // 状态映射：type → 状态标签
+  const statusMap = {
+    '伤病': { label: '伤停', cls: 'is-status-injury' },
+    '红牌停赛': { label: '停赛', cls: 'is-status-suspend' },
+    '黄牌累积': { label: '停赛', cls: 'is-status-suspend' },
+    '疑似伤病': { label: '疑似', cls: 'is-status-doubtful' },
+    '回归': { label: '回归', cls: 'is-status-return' }
+  };
+
+  let html = '';
+  items.forEach(item => {
+    const st = statusMap[item.type] || { label: item.type || '未知', cls: 'is-status-other' };
+    // 预计复出时间：从 detail 或 match_missed 中提取
+    const returnInfo = item.detail || item.match_missed || '-';
+
+    html += `<tr>
+      <td class="is-team">${item.team}</td>
+      <td class="is-player">${item.player}</td>
+      <td><span class="is-status-tag ${st.cls}">${st.label}</span></td>
+      <td class="is-detail" title="${returnInfo}">${returnInfo}</td>
+    </tr>`;
+  });
+
+  tbody.innerHTML = html;
+  summary.textContent = `共 ${data.total} 条记录 | 影响 ${data.teams_affected} 支球队 | 更新: ${data.last_updated || '-'}`;
+}
+
+// ─── 启动 ─────────────────────────
+init();
+fetchLiveScores();
+// 每5分钟静默刷新今日赛程
+setInterval(fetchLiveScores, 300000);
+updateRefreshBadge();
+loadPlayerStatus();
+loadInjurySuspension();
+loadGroupMatchResults();
+loadBettingStats();
+loadHonors();
+loadPathDifficulty();
+
+// 初始化语言 (从 localStorage 恢复)
+(function(){
+  const saved = localStorage.getItem('wc2026_lang') || 'zh';
+  applyLanguage(saved);
+})();
+
+// ─── 赛前推送 ────────────────────────
+async function loadPushQueue() {
+  try {
+    const resp = await fetch('/api/push/queue');
+    const data = await resp.json();
+    let html = '';
+    const pushes = data.pushes || [];
+    if (pushes.length === 0) {
+      html = '<p style="color:var(--text-dim);text-align:center;">暂无待推送比赛</p>';
+    } else {
+      pushes.forEach(p => {
+        const maxProb = Math.max(p.prob_win_a || 0, p.prob_draw || 0, p.prob_win_b || 0);
+        const favStr = maxProb === (p.prob_win_a || 0) ? `${p.team_a} ${p.prob_win_a}%`
+                     : maxProb === (p.prob_win_b || 0) ? `${p.team_b} ${p.prob_win_b}%`
+                     : `平局 ${p.prob_draw}%`;
+        html += `<div class="push-row">
+          <span class="pr-time">${p.time || '?'}</span>
+          <span class="pr-teams">${p.team_a} vs ${p.team_b}</span>
+          <span class="pr-group">${p.group || ''}</span>
+          <span class="pr-probs">
+            <span class="pr-high">${p.team_a} ${p.prob_win_a || 0}%</span>
+            <span class="pr-mid">平 ${p.prob_draw || 0}%</span>
+            <span class="pr-low">${p.team_b} ${p.prob_win_b || 0}%</span>
+          </span>
+          <span style="color:var(--gold);font-size:.75rem;">${favStr}</span>
+          <span class="pr-actions">
+            <button class="push-btn" onclick="viewPushAlert('${p.match_id}')">推送</button>
+            <button class="push-btn copy" onclick="copyPushAlert('${p.match_id}')">复制</button>
+          </span>
+        </div>`;
+      });
+    }
+    html += `<div style="margin-top:1rem;text-align:right;">
+      <button class="push-btn" style="font-size:.78rem;padding:.4rem 1.2rem;" onclick="generateAllPushes()">生成全部推送</button>
+    </div>`;
+    document.getElementById('pushContent').innerHTML = html;
+  } catch(e) {
+    document.getElementById('pushContent').innerHTML = '<p style="color:var(--red);">推送数据加载失败</p>';
+  }
+}
+
+async function viewPushAlert(matchId) {
+  try {
+    const resp = await fetch(`/api/push/alert/${matchId}`);
+    const html = await resp.text();
+    const w = window.open('', `push_${matchId}`, 'width=480,height=700');
+    w.document.write(html);
+    w.document.close();
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function copyPushAlert(matchId) {
+  try {
+    const resp = await fetch(`/api/push/alert/${matchId}`);
+    const html = await resp.text();
+    await navigator.clipboard.writeText(html.replace(/<[^>]*>/g, ''));
+    alert('已复制推送文本到剪贴板');
+  } catch(e) {
+    alert('复制失败');
+  }
+}
+
+async function generateAllPushes() {
+  try {
+    document.getElementById('pushContent').innerHTML = '<div class="loading">正在生成推送...</div>';
+    const resp = await fetch('/api/push/generate_all');
+    const data = await resp.json();
+    loadPushQueue();
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+
+// ─── 预测排行榜 ─────────────────────────
+async function loadLeaderboard(tab='models') {
+  try {
+    if (tab === 'models') {
+      const resp = await fetch('/api/leaderboard/models');
+      const data = await resp.json();
+      let html = '<table class="lb-table"><thead><tr><th>#</th><th>模型</th><th>正确</th><th>准确率</th><th>Brier</th><th>样本</th></tr></thead><tbody>';
+      const models = data.ranking || [];
+      models.forEach((m,i) => {
+        html += `<tr${i===0?' class="top-row"':''}>
+          <td class="lb-rank">${i+1}</td>
+          <td class="lb-name">${m.name}</td>
+          <td style="color:var(--green);">${m.correct || 0}</td>
+          <td class="lb-acc">${(m.accuracy || 0).toFixed(1)}%</td>
+          <td class="lb-brier">${(m.brier || 0).toFixed(4)}</td>
+          <td class="lb-samples">${m.total || 0}</td>
+        </tr>
+        <tr>
+          <td colspan="6"><div class="lb-bar"><div class="lb-fill" style="width:${Math.min(100,(m.accuracy||0))}%;background:${i===0?'var(--gold)':i===1?'#4ade80':'var(--blue)'};"></div></div></td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('lbContent').innerHTML = html;
+    } else if (tab === 'experts') {
+      const resp = await fetch('/api/leaderboard/experts');
+      const data = await resp.json();
+      let html = '<table class="lb-table"><thead><tr><th>#</th><th>专家</th><th>正确</th><th>准确率</th><th>样本</th></tr></thead><tbody>';
+      const experts = data.ranking || [];
+      experts.forEach((e,i) => {
+        html += `<tr${i===0?' class="top-row"':''}>
+          <td class="lb-rank">${i+1}</td>
+          <td class="lb-name">${e.name}</td>
+          <td style="color:var(--green);">${e.correct || 0}</td>
+          <td class="lb-acc">${(e.accuracy || 0).toFixed(1)}%</td>
+          <td class="lb-samples">${e.total || 0}</td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('lbContent').innerHTML = html;
+    } else if (tab === 'compare') {
+      document.getElementById('lbContent').innerHTML = '<div class="loading">加载对比数据...</div>';
+      const resp = await fetch('/api/leaderboard');
+      const data = await resp.json();
+      let html = '<h4 style="color:var(--text-dim);margin-bottom:.8rem;">模型 vs 专家 汇总对比</h4>';
+      html += '<table class="lb-table"><thead><tr><th>预测方</th><th>类型</th><th>准确率</th><th>Brier</th><th>样本</th></tr></thead><tbody>';
+      const models = data.models || {};
+      Object.entries(models).forEach(([name, m]) => {
+        html += `<tr><td class="lb-name">${name}</td><td style="color:var(--blue);">模型</td><td class="lb-acc">${(m.accuracy || 0).toFixed(1)}%</td><td class="lb-brier">${(m.brier || 0).toFixed(4)}</td><td class="lb-samples">${m.total || 0}</td></tr>`;
+      });
+      const experts = data.experts || {};
+      Object.entries(experts).forEach(([name, e]) => {
+        html += `<tr><td class="lb-name">${name}</td><td style="color:var(--gold);">专家</td><td class="lb-acc">${(e.accuracy || 0).toFixed(1)}%</td><td class="lb-brier">-</td><td class="lb-samples">${e.total || 0}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('lbContent').innerHTML = html;
+    }
+  } catch(e) {
+    document.getElementById('lbContent').innerHTML = '<p style="color:var(--red);">排行榜加载失败</p>';
+  }
+}
+
+function showLeaderboardTab(tab) {
+  document.querySelectorAll('.lb-tab').forEach((t,i,a) => {
+    t.classList.toggle('active', t.textContent.toLowerCase().includes(tab) || (tab==='models'&&i===0)||(tab==='experts'&&i===1)||(tab==='compare'&&i===2));
+  });
+  loadLeaderboard(tab);
+}
+
+
+// ─── 投注擂台 ──────────────────────────
+async function loadArena() {
+  try {
+    const resp = await fetch('/api/arena/ranking');
+    const data = await resp.json();
+    let html = '<div class="arena-grid">';
+    const ranking = data.ranking || [];
+    ranking.forEach(p => {
+      const color = p.roi > 0 ? 'var(--green)' : p.roi < 0 ? 'var(--red)' : 'var(--text-dim)';
+      html += `<div class="arena-card">
+        <div class="ac-header">
+          <span class="ac-name">${p.name}${p.auto ? '<span class="ac-badge ai">AI</span>' : '<span class="ac-badge human">玩家</span>'}</span>
+        </div>
+        <div class="ac-bank" style="color:${color};">$${p.bank.toLocaleString()}</div>
+        <div class="ac-roi" style="color:${color};">ROI ${p.roi > 0 ? '+' : ''}${p.roi}%</div>
+        <div class="ac-stats">
+          <span>投注: ${p.total_bets}</span>
+          <span>胜率: ${p.win_rate}%</span>
+          <span>结算: ${p.settled}</span>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+
+    // AI 日志
+    html += '<h4 style="color:var(--text-dim);margin:.5rem 0;">AI 自动投注日志（最新）</h4>';
+    html += '<div class="arena-log" id="arenaLogs">加载中...</div>';
+    document.getElementById('arenaContent').innerHTML = html;
+    loadAILogs();
+  } catch(e) {
+    document.getElementById('arenaContent').innerHTML = '<p style="color:var(--red);">擂台数据加载失败</p>';
+  }
+}
+
+async function loadAILogs() {
+  try {
+    const resp = await fetch('/api/arena/ai_logs?limit=10');
+    const data = await resp.json();
+    let html = '';
+    const latest = data.latest || [];
+    if (latest.length === 0) {
+      html = '<p style="color:var(--text-dim);">暂无 AI 投注记录</p>';
+    } else {
+      latest.reverse().forEach(log => {
+        html += `<div class="al-item"><strong>${log.match_date || ''} ${log.team_a} vs ${log.team_b}</strong></div>`;
+        (log.actions || []).forEach(a => {
+          const act = a.action === 'bet' ? `<span class="al-action">投注</span>` : `<span style="color:var(--text-dim);">跳过</span>`;
+          html += `<div class="al-item" style="padding-left:1rem;">
+            <span class="al-ai">${a.ai}</span> ${act}
+            ${a.strategy ? ' <span style="color:var(--gold);">('+a.strategy+')</span>' : ''}
+            ${a.reason ? ' <span style="color:var(--text-dim);">'+a.reason+'</span>' : ''}
+          </div>`;
+        });
+      });
+    }
+    document.getElementById('arenaLogs').innerHTML = html;
+  } catch(e) {
+    document.getElementById('arenaLogs').innerHTML = '<p style="color:var(--red);">日志加载失败</p>';
+  }
+}
+
+async function joinArena() {
+  const name = document.getElementById('arenaPlayerName').value.trim();
+  if (!name) { alert('请输入玩家名称'); return; }
+  try {
+    const resp = await fetch('/api/arena/join', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name})
+    });
+    const data = await resp.json();
+    if (data.status === 'ok') {
+      loadArena();
+      document.getElementById('arenaPlayerName').value = '';
+    } else {
+      alert(data.message || '加入失败');
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function triggerAIAutoBet() {
+  try {
+    const resp = await fetch('/api/arena/auto_bet', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({})
+    });
+    const data = await resp.json();
+    if (data.status === 'ok') {
+      loadArena();
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+</script>
+
+<!-- Betting Tracker Panel -->
+<section class="section" id="betting">
+  <h2 class="section-title" data-i18n="bettingTitle">模拟投注追踪</h2>
+  <div class="betting-grid" id="betStats">
+    <p style="color:var(--text-dim);">加载中...</p>
+  </div>
+
+  <div class="panel" style="margin-top:1rem;">
+    <h3 data-i18n="kellyRecommend">凯利公式投注建议</h3>
+    <div class="prediction-row team-selector">
+      <select id="betTeamA" onchange="loadBetRecommendation()">
+        <option value="" data-i18n="selectTeamA">选择球队A</option>
+      </select>
+      <span style="color:var(--gold);font-weight:700;">vs</span>
+      <select id="betTeamB" onchange="loadBetRecommendation()">
+        <option value="" data-i18n="selectTeamB">选择球队B</option>
+      </select>
+    </div>
+    <div id="betRecommend" style="margin-top:.8rem;"></div>
+
+    <h4 style="margin-top:1rem;color:var(--text-dim);" data-i18n="simBetTitle">模拟下注</h4>
+    <div class="prediction-row team-selector bet-form">
+      <select id="betType">
+        <option value="1X2" data-i18n="betType1X2">胜平负 (1X2)</option>
+        <option value="asian_handicap" data-i18n="betTypeAsian">亚洲盘口</option>
+        <option value="over_under" data-i18n="betTypeOverUnder">大小球</option>
+      </select>
+      <select id="betPick">
+        <option value="home" data-i18n="pickHome">主胜</option>
+        <option value="draw" data-i18n="pickDraw">平局</option>
+        <option value="away" data-i18n="pickAway">客胜</option>
+      </select>
+      <input type="number" id="betStake" data-i18n-placeholder="stakePlaceholder" placeholder="投注额" min="10" step="10" value="100">
+      <button class="bet-btn" onclick="placeBet()" data-i18n="placeBet">确认下注</button>
+    </div>
+    <div id="betResult"></div>
+  </div>
+</section>
+
+<!-- Bracket Sim Panel -->
+<section class="section" id="bracketSim">
+  <h2 class="section-title" data-i18n="bracketSimTitle">淘汰赛路径推演</h2>
+  <div class="panel">
+    <div class="path-select">
+      <label style="color:var(--text-dim);margin-right:.5rem;">选择球队:</label>
+      <select id="pathTeamSelect" onchange="loadTeamPath()">
+        <option value="">-- 选择 --</option>
+      </select>
+    </div>
+    <div id="pathResult"></div>
+
+    <h4 style="color:var(--text-dim);margin-top:1.5rem;margin-bottom:.6rem;">所有球队路径难度排行</h4>
+    <div id="pathDifficulty"><p style="color:var(--text-dim);">加载中...</p></div>
+  </div>
+</section>
+
+<!-- Honors Panel -->
+<section class="section" id="honors">
+  <h2 class="section-title" data-i18n="honorsTitle">个人荣誉预测</h2>
+  <div class="panel">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+      <div>
+        <h4 style="color:var(--gold);margin-bottom:.8rem;">最佳射手 Top 10</h4>
+        <div id="goldenBootList"><p style="color:var(--text-dim);">加载中...</p></div>
+      </div>
+      <div>
+        <h4 style="color:var(--gold);margin-bottom:.8rem;">助攻王 Top 10</h4>
+        <div id="mostAssistsList"><p style="color:var(--text-dim);">加载中...</p></div>
+      </div>
+      <div>
+        <h4 style="color:var(--gold);margin-bottom:.8rem;">金球奖 Top 10</h4>
+        <div id="goldenBallList"><p style="color:var(--text-dim);">加载中...</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Briefing Panel -->
+<section class="section" id="briefing">
+  <h2 class="section-title" data-i18n="briefingTitle">AI 赛前简报</h2>
+  <div class="panel">
+    <div class="briefing-header">
+      <select id="briefTeamA" onchange="loadBriefing()">
+        <option value="">选择球队A</option>
+      </select>
+      <span style="color:var(--gold);font-weight:700;">vs</span>
+      <select id="briefTeamB" onchange="loadBriefing()">
+        <option value="">选择球队B</option>
+      </select>
+      <button class="bet-btn" style="width:auto;margin-top:0;" onclick="loadBriefing()">生成简报</button>
+    </div>
+    <div id="briefingContent">
+      <p style="color:var(--text-dim);">请选择两支球队后点击生成</p>
+    </div>
+  </div>
+</section>
+
+<!-- Refresh Status Badge -->
+<div class="refresh-badge" id="refreshBadge">
+  <span class="rb-dot"></span>
+  <span class="rb-text" id="refreshText">等待数据连接</span>
+</div>
+
+<script src="{{ url_for('static', filename='i18n.js') }}"></script>
+
+</body>
+</html>

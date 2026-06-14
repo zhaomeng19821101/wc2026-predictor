@@ -1,0 +1,63 @@
+{
+  "pushes": [
+    {
+      "push_id": "push_a4671180",
+      "match_id": "G-A-4",
+      "team_a": "南非",
+      "team_b": "捷克",
+      "match_date": "2026-06-15",
+      "match_time": "15:00",
+      "group": "A",
+      "stage": "Group",
+      "venue": "Hard Rock Stadium, Miami",
+      "probabilities": {
+        "win_a": 27.3,
+        "draw": 26.1,
+        "win_b": 46.6
+      },
+      "base_probabilities": {
+        "win_a": 25.4,
+        "draw": 25.8,
+        "win_b": 48.8
+      },
+      "decomposition": [
+        {
+          "model": "xG回归模型",
+          "weight": 0.2,
+          "team_a_adjustment": "+10.1%",
+          "description": "xG预测: 南非 1.12 vs 捷克 1.13"
+        },
+        {
+          "model": "球员伤病影响",
+          "weight": 0.15,
+          "team_a_adjustment": "0.0%",
+          "description": "南非 球员影响: -0.0% / 捷克: -0.0%"
+        },
+        {
+          "model": "天气场地影响",
+          "weight": 0.12,
+          "team_a_adjustment": "0%",
+          "description": "场地影响: 南非 +0.0%, 捷克 +0.0%"
+        },
+        {
+          "model": "旅途疲劳",
+          "weight": 0.1,
+          "team_a_adjustment": "0%",
+          "description": "南非疲劳0.000 vs 捷克疲劳0.000 → 持平"
+        },
+        {
+          "model": "裁判偏向分析",
+          "weight": 0.08,
+          "team_a_adjustment": "xG调整 -0.050",
+          "description": "马齐尼亚克 (strict) — 严哨，红牌风险高，偏防守型球队。预期进球略微下降，比赛可能更谨慎。"
+        }
+      ],
+      "briefing": "",
+      "pushed": false,
+      "pushed_at": null,
+      "generated_at": "2026-06-15T05:23:11.850346"
+    }
+  ],
+  "updated_at": "2026-06-15T05:23:11.851975",
+  "generated_at": "2026-06-15T05:23:11.850346"
+}

@@ -1,0 +1,1204 @@
+{
+  "teams": [
+    {
+      "name": "阿根廷",
+      "group": "J",
+      "elo": 2113,
+      "xg": 2.1,
+      "xga": 0.8,
+      "fifa_rank": 1,
+      "squad_value": 10.8,
+      "confederation": "CONMEBOL",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
+      "players": [
+        "梅西",
+        "劳塔罗·马丁内斯",
+        "恩佐·费尔南德斯",
+        "阿尔瓦雷斯",
+        "大马丁"
+      ]
+    },
+    {
+      "name": "法国",
+      "group": "I",
+      "elo": 2062,
+      "xg": 2.3,
+      "xga": 1.0,
+      "fifa_rank": 3,
+      "squad_value": 12.3,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
+      "players": [
+        "姆巴佩",
+        "楚阿梅尼",
+        "萨利巴",
+        "登贝莱",
+        "科洛·穆阿尼"
+      ]
+    },
+    {
+      "name": "西班牙",
+      "group": "H",
+      "elo": 2155,
+      "xg": 2.2,
+      "xga": 0.7,
+      "fifa_rank": 2,
+      "squad_value": 10.5,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "players": [
+        "罗德里",
+        "亚马尔",
+        "佩德里",
+        "奥尔莫",
+        "尼科·威廉姆斯"
+      ]
+    },
+    {
+      "name": "英格兰",
+      "group": "L",
+      "elo": 2020,
+      "xg": 1.9,
+      "xga": 0.9,
+      "fifa_rank": 4,
+      "squad_value": 13.2,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "players": [
+        "贝林厄姆",
+        "凯恩",
+        "福登",
+        "赖斯",
+        "萨卡"
+      ]
+    },
+    {
+      "name": "巴西",
+      "group": "C",
+      "elo": 1988,
+      "xg": 2.0,
+      "xga": 1.0,
+      "fifa_rank": 6,
+      "squad_value": 11.5,
+      "confederation": "CONMEBOL",
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "players": [
+        "维尼修斯",
+        "罗德里戈",
+        "阿利松",
+        "内马尔",
+        "加布里埃尔"
+      ]
+    },
+    {
+      "name": "葡萄牙",
+      "group": "K",
+      "elo": 1900,
+      "xg": 1.8,
+      "xga": 0.9,
+      "fifa_rank": 5,
+      "squad_value": 9.8,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W",
+        "L"
+      ],
+      "players": [
+        "C罗",
+        "布鲁诺·费尔南德斯",
+        "拉斐尔·莱昂",
+        "鲁本·迪亚斯",
+        "贝尔纳多·席尔瓦"
+      ]
+    },
+    {
+      "name": "荷兰",
+      "group": "F",
+      "elo": 1890,
+      "xg": 1.9,
+      "xga": 1.0,
+      "fifa_rank": 8,
+      "squad_value": 8.7,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "W",
+        "D"
+      ],
+      "players": [
+        "德容",
+        "范戴克",
+        "加克波",
+        "邓弗里斯",
+        "阿克"
+      ]
+    },
+    {
+      "name": "德国",
+      "group": "E",
+      "elo": 1920,
+      "xg": 2.0,
+      "xga": 1.1,
+      "fifa_rank": 10,
+      "squad_value": 9.2,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
+      "players": [
+        "穆西亚拉",
+        "维尔茨",
+        "哈弗茨",
+        "基米希",
+        "菲尔克鲁格"
+      ]
+    },
+    {
+      "name": "克罗地亚",
+      "group": "L",
+      "elo": 1840,
+      "xg": 1.5,
+      "xga": 1.0,
+      "fifa_rank": 11,
+      "squad_value": 4.2,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
+      "players": [
+        "莫德里奇",
+        "格瓦迪奥尔",
+        "科瓦契奇",
+        "佩里西奇",
+        "布罗佐维奇"
+      ]
+    },
+    {
+      "name": "乌拉圭",
+      "group": "H",
+      "elo": 1860,
+      "xg": 1.6,
+      "xga": 0.9,
+      "fifa_rank": 16,
+      "squad_value": 6.5,
+      "confederation": "CONMEBOL",
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "W",
+        "W"
+      ],
+      "players": [
+        "巴尔韦德",
+        "努涅斯",
+        "阿劳霍",
+        "本坦库尔",
+        "德阿拉斯卡埃塔"
+      ]
+    },
+    {
+      "name": "哥伦比亚",
+      "group": "K",
+      "elo": 1840,
+      "xg": 1.7,
+      "xga": 1.0,
+      "fifa_rank": 13,
+      "squad_value": 5.8,
+      "confederation": "CONMEBOL",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W",
+        "L"
+      ],
+      "players": [
+        "路易斯·迪亚斯",
+        "哈梅斯·罗德里格斯",
+        "杜兰",
+        "米纳",
+        "莱尔马"
+      ]
+    },
+    {
+      "name": "墨西哥",
+      "group": "A",
+      "elo": 1820,
+      "xg": 1.4,
+      "xga": 1.3,
+      "fifa_rank": 14,
+      "squad_value": 4.8,
+      "confederation": "CONCACAF",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
+      "players": [
+        "劳尔·希门尼斯",
+        "洛萨诺",
+        "阿尔瓦雷斯",
+        "蒙特斯",
+        "奥乔亚"
+      ]
+    },
+    {
+      "name": "美国",
+      "group": "D",
+      "elo": 1810,
+      "xg": 1.5,
+      "xga": 1.2,
+      "fifa_rank": 17,
+      "squad_value": 7.2,
+      "confederation": "CONCACAF",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "players": [
+        "普利西奇",
+        "麦肯尼",
+        "雷纳",
+        "巴洛贡",
+        "特纳"
+      ]
+    },
+    {
+      "name": "摩洛哥",
+      "group": "C",
+      "elo": 1890,
+      "xg": 1.4,
+      "xga": 1.0,
+      "fifa_rank": 7,
+      "squad_value": 4.5,
+      "confederation": "CAF",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "L",
+        "W"
+      ],
+      "players": [
+        "阿什拉夫",
+        "恩内斯里",
+        "阿姆拉巴特",
+        "齐耶赫",
+        "布努"
+      ]
+    },
+    {
+      "name": "日本",
+      "group": "F",
+      "elo": 1800,
+      "xg": 1.5,
+      "xga": 0.9,
+      "fifa_rank": 18,
+      "squad_value": 3.8,
+      "confederation": "AFC",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ],
+      "players": [
+        "三笘薰",
+        "久保建英",
+        "南野拓实",
+        "远藤航",
+        "伊东纯也"
+      ]
+    },
+    {
+      "name": "塞内加尔",
+      "group": "I",
+      "elo": 1850,
+      "xg": 1.3,
+      "xga": 1.1,
+      "fifa_rank": 15,
+      "squad_value": 3.5,
+      "confederation": "CAF",
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
+      "players": [
+        "马内",
+        "库利巴利",
+        "门迪",
+        "杰克逊",
+        "萨尔"
+      ]
+    },
+    {
+      "name": "瑞士",
+      "group": "B",
+      "elo": 1810,
+      "xg": 1.3,
+      "xga": 1.2,
+      "fifa_rank": 19,
+      "squad_value": 3.2,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "D",
+        "L",
+        "W",
+        "D",
+        "W"
+      ],
+      "players": [
+        "阿坎吉",
+        "沙奇里",
+        "恩博洛",
+        "扎卡",
+        "索默"
+      ]
+    },
+    {
+      "name": "比利时",
+      "group": "G",
+      "elo": 1880,
+      "xg": 1.7,
+      "xga": 1.0,
+      "fifa_rank": 9,
+      "squad_value": 5.5,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "L",
+        "D",
+        "W",
+        "W",
+        "D"
+      ],
+      "players": [
+        "德布劳内",
+        "卢卡库",
+        "库尔图瓦",
+        "多库",
+        "蒂勒曼斯"
+      ]
+    },
+    {
+      "name": "厄瓜多尔",
+      "group": "E",
+      "elo": 1780,
+      "xg": 1.2,
+      "xga": 1.2,
+      "fifa_rank": 23,
+      "squad_value": 2.5,
+      "confederation": "CONMEBOL",
+      "form": [
+        "D",
+        "W",
+        "L",
+        "W",
+        "W",
+        "D"
+      ],
+      "players": [
+        "凯塞多",
+        "帕乔",
+        "埃斯图皮尼安",
+        "瓦伦西亚",
+        "派斯"
+      ]
+    },
+    {
+      "name": "韩国",
+      "group": "A",
+      "elo": 1790,
+      "xg": 1.3,
+      "xga": 1.1,
+      "fifa_rank": 25,
+      "squad_value": 3.2,
+      "confederation": "AFC",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "players": [
+        "孙兴慜",
+        "李刚仁",
+        "金玟哉",
+        "黄喜灿",
+        "曹圭成"
+      ]
+    },
+    {
+      "name": "阿尔及利亚",
+      "group": "J",
+      "elo": 1750,
+      "xg": 1.2,
+      "xga": 1.3,
+      "fifa_rank": 28,
+      "squad_value": 2.8,
+      "confederation": "CAF",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "L",
+        "W"
+      ],
+      "players": [
+        "马赫雷斯",
+        "本纳赛尔",
+        "艾特-努里",
+        "阿穆拉",
+        "曼迪"
+      ]
+    },
+    {
+      "name": "加拿大",
+      "group": "B",
+      "elo": 1750,
+      "xg": 1.1,
+      "xga": 1.4,
+      "fifa_rank": 30,
+      "squad_value": 3.1,
+      "confederation": "CONCACAF",
+      "form": [
+        "D",
+        "W",
+        "L",
+        "W",
+        "D",
+        "W"
+      ],
+      "players": [
+        "阿方索·戴维斯",
+        "乔纳森·戴维",
+        "布坎南",
+        "欧斯塔基奥",
+        "拉林"
+      ]
+    },
+    {
+      "name": "奥地利",
+      "group": "J",
+      "elo": 1790,
+      "xg": 1.3,
+      "xga": 1.1,
+      "fifa_rank": 24,
+      "squad_value": 2.9,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "W",
+        "W"
+      ],
+      "players": [
+        "萨比策",
+        "莱默尔",
+        "鲍姆加特纳",
+        "阿瑙托维奇",
+        "施拉格尔"
+      ]
+    },
+    {
+      "name": "埃及",
+      "group": "G",
+      "elo": 1760,
+      "xg": 1.1,
+      "xga": 1.2,
+      "fifa_rank": 29,
+      "squad_value": 2.2,
+      "confederation": "CAF",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "L",
+        "D"
+      ],
+      "players": [
+        "萨拉赫",
+        "马尔穆什",
+        "特雷泽盖",
+        "赫加齐",
+        "埃尔舍纳维"
+      ]
+    },
+    {
+      "name": "科特迪瓦",
+      "group": "E",
+      "elo": 1770,
+      "xg": 1.3,
+      "xga": 1.2,
+      "fifa_rank": 33,
+      "squad_value": 3.3,
+      "confederation": "CAF",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W",
+        "L"
+      ],
+      "players": [
+        "阿莱",
+        "阿丁格拉",
+        "凯西",
+        "福法纳",
+        "辛戈"
+      ]
+    },
+    {
+      "name": "伊朗",
+      "group": "G",
+      "elo": 1790,
+      "xg": 1.0,
+      "xga": 1.1,
+      "fifa_rank": 20,
+      "squad_value": 1.8,
+      "confederation": "AFC",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "L",
+        "W"
+      ],
+      "players": [
+        "塔雷米",
+        "阿兹蒙",
+        "贾汉巴赫什",
+        "贝兰万德",
+        "莫赫比"
+      ]
+    },
+    {
+      "name": "沙特阿拉伯",
+      "group": "H",
+      "elo": 1720,
+      "xg": 1.0,
+      "xga": 1.3,
+      "fifa_rank": 61,
+      "squad_value": 1.6,
+      "confederation": "AFC",
+      "form": [
+        "D",
+        "W",
+        "L",
+        "W",
+        "W",
+        "D"
+      ],
+      "players": [
+        "多萨里",
+        "布赖坎",
+        "谢赫里",
+        "阿卜杜勒哈米德",
+        "卡诺"
+      ]
+    },
+    {
+      "name": "新西兰",
+      "group": "G",
+      "elo": 1620,
+      "xg": 0.8,
+      "xga": 1.5,
+      "fifa_rank": 85,
+      "squad_value": 0.4,
+      "confederation": "OFC",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "W",
+        "L"
+      ],
+      "players": [
+        "伍德",
+        "辛格",
+        "贝尔",
+        "加贝特",
+        "萨斯-戴维斯"
+      ]
+    },
+    {
+      "name": "南非",
+      "group": "A",
+      "elo": 1700,
+      "xg": 1.0,
+      "xga": 1.2,
+      "fifa_rank": 60,
+      "squad_value": 1.4,
+      "confederation": "CAF",
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
+      "players": [
+        "福斯特",
+        "莫科纳",
+        "塔乌",
+        "马格科帕",
+        "威廉姆斯"
+      ]
+    },
+    {
+      "name": "巴拿马",
+      "group": "L",
+      "elo": 1720,
+      "xg": 0.8,
+      "xga": 1.5,
+      "fifa_rank": 34,
+      "squad_value": 0.5,
+      "confederation": "CONCACAF",
+      "form": [
+        "L",
+        "W",
+        "D",
+        "L",
+        "W",
+        "D"
+      ],
+      "players": [
+        "法哈多",
+        "巴尔塞纳斯",
+        "穆里略",
+        "布莱克曼",
+        "沃特曼"
+      ]
+    },
+    {
+      "name": "澳大利亚",
+      "group": "D",
+      "elo": 1770,
+      "xg": 1.0,
+      "xga": 1.3,
+      "fifa_rank": 27,
+      "squad_value": 1.7,
+      "confederation": "AFC",
+      "form": [
+        "W",
+        "L",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "players": [
+        "苏塔",
+        "伊兰昆达",
+        "杜克",
+        "古德温",
+        "瑞安"
+      ]
+    },
+    {
+      "name": "突尼斯",
+      "group": "F",
+      "elo": 1720,
+      "xg": 0.9,
+      "xga": 1.3,
+      "fifa_rank": 45,
+      "squad_value": 1.2,
+      "confederation": "CAF",
+      "form": [
+        "D",
+        "W",
+        "L",
+        "W",
+        "D",
+        "L"
+      ],
+      "players": [
+        "姆萨克尼",
+        "贾齐里",
+        "斯利蒂",
+        "布龙",
+        "阿卜迪"
+      ]
+    },
+    {
+      "name": "加纳",
+      "group": "L",
+      "elo": 1710,
+      "xg": 1.1,
+      "xga": 1.3,
+      "fifa_rank": 73,
+      "squad_value": 2.4,
+      "confederation": "CAF",
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "L",
+        "W"
+      ],
+      "players": [
+        "库杜斯",
+        "托马斯",
+        "努涅斯",
+        "塞门约",
+        "萨利苏"
+      ]
+    },
+    {
+      "name": "伊拉克",
+      "group": "I",
+      "elo": 1680,
+      "xg": 0.8,
+      "xga": 1.5,
+      "fifa_rank": 57,
+      "squad_value": 0.3,
+      "confederation": "AFC",
+      "form": [
+        "L",
+        "L",
+        "W",
+        "D",
+        "L",
+        "D"
+      ],
+      "players": [
+        "阿里",
+        "侯赛因",
+        "阿马里",
+        "阿德南",
+        "哈桑"
+      ]
+    },
+    {
+      "name": "乌兹别克斯坦",
+      "group": "K",
+      "elo": 1700,
+      "xg": 0.9,
+      "xga": 1.3,
+      "fifa_rank": 50,
+      "squad_value": 0.6,
+      "confederation": "AFC",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "D",
+        "W"
+      ],
+      "players": [
+        "肖穆罗多夫",
+        "马沙里波夫",
+        "乌鲁诺夫",
+        "胡萨诺夫",
+        "尤苏波夫"
+      ]
+    },
+    {
+      "name": "捷克",
+      "group": "A",
+      "elo": 1780,
+      "xg": 1.2,
+      "xga": 1.2,
+      "fifa_rank": 40,
+      "squad_value": 2.1,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
+      "players": [
+        "希克",
+        "绍切克",
+        "克雷伊奇",
+        "曹法尔",
+        "赫洛泽克"
+      ]
+    },
+    {
+      "name": "波黑",
+      "group": "B",
+      "elo": 1710,
+      "xg": 1.0,
+      "xga": 1.4,
+      "fifa_rank": 64,
+      "squad_value": 1.8,
+      "confederation": "UEFA",
+      "form": [
+        "D",
+        "W",
+        "D",
+        "W",
+        "L",
+        "D"
+      ],
+      "players": [
+        "哲科",
+        "科拉希纳茨",
+        "德米罗维奇",
+        "皮亚尼奇",
+        "塔希罗维奇"
+      ]
+    },
+    {
+      "name": "卡塔尔",
+      "group": "B",
+      "elo": 1690,
+      "xg": 0.9,
+      "xga": 1.3,
+      "fifa_rank": 56,
+      "squad_value": 0.5,
+      "confederation": "AFC",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "players": [
+        "阿菲夫",
+        "海多斯",
+        "阿里",
+        "胡希",
+        "巴沙姆"
+      ]
+    },
+    {
+      "name": "海地",
+      "group": "C",
+      "elo": 1620,
+      "xg": 0.7,
+      "xga": 1.7,
+      "fifa_rank": 83,
+      "squad_value": 0.3,
+      "confederation": "CONCACAF",
+      "form": [
+        "L",
+        "D",
+        "W",
+        "L",
+        "D",
+        "W"
+      ],
+      "players": [
+        "伊西多",
+        "贝莱加德",
+        "皮埃罗",
+        "阿德",
+        "杜韦尔热"
+      ]
+    },
+    {
+      "name": "苏格兰",
+      "group": "C",
+      "elo": 1770,
+      "xg": 1.1,
+      "xga": 1.2,
+      "fifa_rank": 42,
+      "squad_value": 2.0,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "players": [
+        "罗伯逊",
+        "麦克托米奈",
+        "麦金",
+        "蒂尔尼",
+        "吉尔摩"
+      ]
+    },
+    {
+      "name": "巴拉圭",
+      "group": "D",
+      "elo": 1760,
+      "xg": 1.0,
+      "xga": 1.1,
+      "fifa_rank": 41,
+      "squad_value": 1.5,
+      "confederation": "CONMEBOL",
+      "form": [
+        "D",
+        "W",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
+      "players": [
+        "阿尔米隆",
+        "恩西索",
+        "萨纳夫里亚",
+        "阿尔德雷特",
+        "戈麦斯"
+      ]
+    },
+    {
+      "name": "土耳其",
+      "group": "D",
+      "elo": 1850,
+      "xg": 1.5,
+      "xga": 1.1,
+      "fifa_rank": 22,
+      "squad_value": 3.2,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W",
+        "L"
+      ],
+      "players": [
+        "恰尔汗奥卢",
+        "居莱尔",
+        "伊尔迪兹",
+        "伊尔马兹",
+        "德米拉尔"
+      ]
+    },
+    {
+      "name": "库拉索",
+      "group": "E",
+      "elo": 1600,
+      "xg": 0.7,
+      "xga": 1.8,
+      "fifa_rank": 82,
+      "squad_value": 0.2,
+      "confederation": "CONCACAF",
+      "form": [
+        "L",
+        "D",
+        "W",
+        "D",
+        "W",
+        "L"
+      ],
+      "players": [
+        "陈达毅",
+        "巴库纳",
+        "范埃维克",
+        "戈尔",
+        "博迪"
+      ]
+    },
+    {
+      "name": "瑞典",
+      "group": "F",
+      "elo": 1820,
+      "xg": 1.4,
+      "xga": 1.1,
+      "fifa_rank": 38,
+      "squad_value": 2.8,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
+      "players": [
+        "伊萨克",
+        "库卢塞夫斯基",
+        "约克雷斯",
+        "林德洛夫",
+        "埃兰加"
+      ]
+    },
+    {
+      "name": "佛得角",
+      "group": "H",
+      "elo": 1680,
+      "xg": 0.9,
+      "xga": 1.3,
+      "fifa_rank": 67,
+      "squad_value": 0.8,
+      "confederation": "CAF",
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "players": [
+        "塔瓦雷斯",
+        "门德斯",
+        "贝贝",
+        "罗查",
+        "洛佩斯"
+      ]
+    },
+    {
+      "name": "挪威",
+      "group": "I",
+      "elo": 1880,
+      "xg": 1.7,
+      "xga": 1.0,
+      "fifa_rank": 31,
+      "squad_value": 4.5,
+      "confederation": "UEFA",
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "players": [
+        "哈兰德",
+        "厄德高",
+        "索尔洛特",
+        "厄斯蒂高",
+        "瑞尔森"
+      ]
+    },
+    {
+      "name": "约旦",
+      "group": "J",
+      "elo": 1670,
+      "xg": 0.9,
+      "xga": 1.4,
+      "fifa_rank": 63,
+      "squad_value": 0.3,
+      "confederation": "AFC",
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
+      "players": [
+        "塔马里",
+        "奈马特",
+        "奥尔万",
+        "哈达德",
+        "阿布-拉伊拉"
+      ]
+    },
+    {
+      "name": "民主刚果",
+      "group": "K",
+      "elo": 1730,
+      "xg": 1.1,
+      "xga": 1.2,
+      "fifa_rank": 46,
+      "squad_value": 1.2,
+      "confederation": "CAF",
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
+      "players": [
+        "巴坎布",
+        "姆本巴",
+        "维萨",
+        "马苏亚库",
+        "卡延贝"
+      ]
+    }
+  ]
+}

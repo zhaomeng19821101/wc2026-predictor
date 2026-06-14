@@ -1,0 +1,60 @@
+{
+  "players": {
+    "玩家A": {
+      "bank": 10000,
+      "history": [],
+      "roi": 0.0,
+      "auto": false
+    },
+    "AI 2026世界超大杯": {
+      "bank": 10000,
+      "history": [],
+      "roi": 0.0,
+      "auto": true
+    },
+    "AI保守策略": {
+      "bank": 10000,
+      "history": [],
+      "roi": 0.0,
+      "auto": true
+    },
+    "AI激进策略": {
+      "bank": 10000,
+      "history": [],
+      "roi": 0.0,
+      "auto": true
+    }
+  },
+  "ai_logs": [
+    {
+      "match_id": "G-A-3",
+      "team_a": "墨西哥",
+      "team_b": "韩国",
+      "match_date": "2026-06-14",
+      "timestamp": "2026-06-14T12:12:00.259033",
+      "actions": [
+        {
+          "ai": "AI 2026世界超大杯",
+          "action": "skip",
+          "reason": "无正期望值"
+        },
+        {
+          "ai": "AI保守策略",
+          "action": "skip",
+          "reason": "无 >55% 概率选项"
+        },
+        {
+          "ai": "AI激进策略",
+          "action": "skip",
+          "reason": "无正期望值"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "starting_bank": 10000,
+    "min_stake": 100,
+    "max_stake": 5000
+  },
+  "updated_at": "2026-06-14T12:12:00.259033"
+}

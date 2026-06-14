@@ -1,0 +1,943 @@
+{
+  "metadata": {
+    "description": "2018-2026世界杯关键场次历史数据集，用于回测验证模型准确性",
+    "total_matches": 92,
+    "last_updated": "2026-06-12",
+    "sources": [
+      "FIFA",
+      "ESPN",
+      "Transfermarkt"
+    ]
+  },
+  "matches": [
+    {
+      "date": "2022-12-18",
+      "team_a": "阿根廷",
+      "team_b": "法国",
+      "score_a": 3,
+      "score_b": 3,
+      "tournament": "2022世界杯决赛",
+      "stage": "Final",
+      "result": "draw",
+      "notes": "阿根廷点球4-2获胜"
+    },
+    {
+      "date": "2022-12-17",
+      "team_a": "克罗地亚",
+      "team_b": "摩洛哥",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世界杯季军赛",
+      "stage": "3rd Place",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-14",
+      "team_a": "法国",
+      "team_b": "摩洛哥",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯半决赛",
+      "stage": "SF",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-13",
+      "team_a": "阿根廷",
+      "team_b": "克罗地亚",
+      "score_a": 3,
+      "score_b": 0,
+      "tournament": "2022世界杯半决赛",
+      "stage": "SF",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-10",
+      "team_a": "摩洛哥",
+      "team_b": "葡萄牙",
+      "score_a": 1,
+      "score_b": 0,
+      "tournament": "2022世界杯1/4决赛",
+      "stage": "QF",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-10",
+      "team_a": "法国",
+      "team_b": "英格兰",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世界杯1/4决赛",
+      "stage": "QF",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-09",
+      "team_a": "阿根廷",
+      "team_b": "荷兰",
+      "score_a": 2,
+      "score_b": 2,
+      "tournament": "2022世界杯1/4决赛",
+      "stage": "QF",
+      "result": "draw",
+      "notes": "阿根廷点球4-3获胜"
+    },
+    {
+      "date": "2022-12-09",
+      "team_a": "克罗地亚",
+      "team_b": "巴西",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2022世界杯1/4决赛",
+      "stage": "QF",
+      "result": "draw",
+      "notes": "克罗地亚点球4-2获胜"
+    },
+    {
+      "date": "2022-12-06",
+      "team_a": "摩洛哥",
+      "team_b": "西班牙",
+      "score_a": 0,
+      "score_b": 0,
+      "tournament": "2022世界杯1/8决赛",
+      "stage": "R16",
+      "result": "draw",
+      "notes": "摩洛哥点球3-0获胜"
+    },
+    {
+      "date": "2022-12-06",
+      "team_a": "葡萄牙",
+      "team_b": "瑞士",
+      "score_a": 6,
+      "score_b": 1,
+      "tournament": "2022世界杯1/8决赛",
+      "stage": "R16",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-05",
+      "team_a": "巴西",
+      "team_b": "韩国",
+      "score_a": 4,
+      "score_b": 1,
+      "tournament": "2022世界杯1/8决赛",
+      "stage": "R16",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-05",
+      "team_a": "日本",
+      "team_b": "克罗地亚",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2022世界杯1/8决赛",
+      "stage": "R16",
+      "result": "draw",
+      "notes": "克罗地亚点球3-1获胜"
+    },
+    {
+      "date": "2022-12-04",
+      "team_a": "法国",
+      "team_b": "波兰",
+      "score_a": 3,
+      "score_b": 1,
+      "tournament": "2022世界杯1/8决赛",
+      "stage": "R16",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-04",
+      "team_a": "英格兰",
+      "team_b": "塞内加尔",
+      "score_a": 3,
+      "score_b": 0,
+      "tournament": "2022世界杯1/8决赛",
+      "stage": "R16",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-03",
+      "team_a": "荷兰",
+      "team_b": "美国",
+      "score_a": 3,
+      "score_b": 1,
+      "tournament": "2022世界杯1/8决赛",
+      "stage": "R16",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-03",
+      "team_a": "阿根廷",
+      "team_b": "澳大利亚",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世界杯1/8决赛",
+      "stage": "R16",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-01",
+      "team_a": "日本",
+      "team_b": "西班牙",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group E",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-01",
+      "team_a": "德国",
+      "team_b": "哥斯达黎加",
+      "score_a": 4,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group E",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-30",
+      "team_a": "阿根廷",
+      "team_b": "波兰",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group C",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-30",
+      "team_a": "法国",
+      "team_b": "突尼斯",
+      "score_a": 0,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group D",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-11-29",
+      "team_a": "英格兰",
+      "team_b": "威尔士",
+      "score_a": 3,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group B",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-28",
+      "team_a": "葡萄牙",
+      "team_b": "乌拉圭",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group H",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-28",
+      "team_a": "巴西",
+      "team_b": "瑞士",
+      "score_a": 1,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group G",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-27",
+      "team_a": "西班牙",
+      "team_b": "德国",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group E",
+      "result": "draw"
+    },
+    {
+      "date": "2022-11-27",
+      "team_a": "日本",
+      "team_b": "哥斯达黎加",
+      "score_a": 0,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group E",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-11-27",
+      "team_a": "比利时",
+      "team_b": "摩洛哥",
+      "score_a": 0,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group F",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-11-27",
+      "team_a": "克罗地亚",
+      "team_b": "加拿大",
+      "score_a": 4,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group F",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-26",
+      "team_a": "阿根廷",
+      "team_b": "墨西哥",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group C",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-25",
+      "team_a": "荷兰",
+      "team_b": "厄瓜多尔",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group A",
+      "result": "draw"
+    },
+    {
+      "date": "2022-11-25",
+      "team_a": "英格兰",
+      "team_b": "美国",
+      "score_a": 0,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group B",
+      "result": "draw"
+    },
+    {
+      "date": "2022-11-24",
+      "team_a": "葡萄牙",
+      "team_b": "加纳",
+      "score_a": 3,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group H",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-24",
+      "team_a": "巴西",
+      "team_b": "塞尔维亚",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group G",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-24",
+      "team_a": "乌拉圭",
+      "team_b": "韩国",
+      "score_a": 0,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group H",
+      "result": "draw"
+    },
+    {
+      "date": "2022-11-24",
+      "team_a": "瑞士",
+      "team_b": "喀麦隆",
+      "score_a": 1,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group G",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-23",
+      "team_a": "德国",
+      "team_b": "日本",
+      "score_a": 1,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group E",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-11-23",
+      "team_a": "西班牙",
+      "team_b": "哥斯达黎加",
+      "score_a": 7,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group E",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-23",
+      "team_a": "比利时",
+      "team_b": "加拿大",
+      "score_a": 1,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group F",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-23",
+      "team_a": "摩洛哥",
+      "team_b": "克罗地亚",
+      "score_a": 0,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group F",
+      "result": "draw"
+    },
+    {
+      "date": "2022-11-22",
+      "team_a": "法国",
+      "team_b": "澳大利亚",
+      "score_a": 4,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group D",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-22",
+      "team_a": "沙特阿拉伯",
+      "team_b": "阿根廷",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group C",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-21",
+      "team_a": "英格兰",
+      "team_b": "伊朗",
+      "score_a": 6,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group B",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-21",
+      "team_a": "塞内加尔",
+      "team_b": "荷兰",
+      "score_a": 0,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group A",
+      "result": "win_b"
+    },
+    {
+      "date": "2018-07-15",
+      "team_a": "法国",
+      "team_b": "克罗地亚",
+      "score_a": 4,
+      "score_b": 2,
+      "tournament": "2018世界杯决赛",
+      "stage": "Final",
+      "result": "win_a"
+    },
+    {
+      "date": "2018-07-14",
+      "team_a": "比利时",
+      "team_b": "英格兰",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2018世界杯季军赛",
+      "stage": "3rd Place",
+      "result": "win_a"
+    },
+    {
+      "date": "2018-07-10",
+      "team_a": "法国",
+      "team_b": "比利时",
+      "score_a": 1,
+      "score_b": 0,
+      "tournament": "2018世界杯半决赛",
+      "stage": "SF",
+      "result": "win_a"
+    },
+    {
+      "date": "2018-07-11",
+      "team_a": "英格兰",
+      "team_b": "克罗地亚",
+      "score_a": 1,
+      "score_b": 2,
+      "tournament": "2018世界杯半决赛",
+      "stage": "SF",
+      "result": "win_b"
+    },
+    {
+      "date": "2018-07-06",
+      "team_a": "巴西",
+      "team_b": "比利时",
+      "score_a": 1,
+      "score_b": 2,
+      "tournament": "2018世界杯1/4决赛",
+      "stage": "QF",
+      "result": "win_b"
+    },
+    {
+      "date": "2018-07-06",
+      "team_a": "乌拉圭",
+      "team_b": "法国",
+      "score_a": 0,
+      "score_b": 2,
+      "tournament": "2018世界杯1/4决赛",
+      "stage": "QF",
+      "result": "win_b"
+    },
+    {
+      "date": "2018-06-30",
+      "team_a": "阿根廷",
+      "team_b": "法国",
+      "score_a": 3,
+      "score_b": 4,
+      "tournament": "2018世界杯1/8决赛",
+      "stage": "R16",
+      "result": "win_b"
+    },
+    {
+      "date": "2018-06-27",
+      "team_a": "德国",
+      "team_b": "韩国",
+      "score_a": 0,
+      "score_b": 2,
+      "tournament": "2018世界杯小组赛",
+      "stage": "Group F",
+      "result": "win_b"
+    },
+    {
+      "date": "2018-06-15",
+      "team_a": "葡萄牙",
+      "team_b": "西班牙",
+      "score_a": 3,
+      "score_b": 3,
+      "tournament": "2018世界杯小组赛",
+      "stage": "Group B",
+      "result": "draw"
+    },
+    {
+      "date": "2018-06-16",
+      "team_a": "阿根廷",
+      "team_b": "冰岛",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2018世界杯小组赛",
+      "stage": "Group D",
+      "result": "draw"
+    },
+    {
+      "date": "2018-06-17",
+      "team_a": "巴西",
+      "team_b": "瑞士",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2018世界杯小组赛",
+      "stage": "Group E",
+      "result": "draw"
+    },
+    {
+      "date": "2018-06-17",
+      "team_a": "德国",
+      "team_b": "墨西哥",
+      "score_a": 0,
+      "score_b": 1,
+      "tournament": "2018世界杯小组赛",
+      "stage": "Group F",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-03-24",
+      "team_a": "意大利",
+      "team_b": "北马其顿",
+      "score_a": 0,
+      "score_b": 1,
+      "tournament": "2022世预赛欧洲区附加赛",
+      "stage": "Playoff SF",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-03-29",
+      "team_a": "葡萄牙",
+      "team_b": "北马其顿",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世预赛欧洲区附加赛",
+      "stage": "Playoff Final",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-06-13",
+      "team_a": "澳大利亚",
+      "team_b": "秘鲁",
+      "score_a": 0,
+      "score_b": 0,
+      "tournament": "2022世预赛洲际附加赛",
+      "stage": "Int'l Playoff",
+      "result": "draw",
+      "notes": "澳大利亚点球5-4获胜"
+    },
+    {
+      "date": "2022-06-14",
+      "team_a": "哥斯达黎加",
+      "team_b": "新西兰",
+      "score_a": 1,
+      "score_b": 0,
+      "tournament": "2022世预赛洲际附加赛",
+      "stage": "Int'l Playoff",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-03-25",
+      "team_a": "葡萄牙",
+      "team_b": "土耳其",
+      "score_a": 3,
+      "score_b": 1,
+      "tournament": "2022世预赛欧洲区附加赛",
+      "stage": "Playoff SF",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-03-24",
+      "team_a": "威尔士",
+      "team_b": "奥地利",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世预赛欧洲区附加赛",
+      "stage": "Playoff SF",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-03-29",
+      "team_a": "塞内加尔",
+      "team_b": "埃及",
+      "score_a": 1,
+      "score_b": 0,
+      "tournament": "2022世预赛非洲区附加赛",
+      "stage": "Playoff Final",
+      "result": "win_a",
+      "notes": "塞内加尔点球3-1获胜"
+    },
+    {
+      "date": "2022-03-29",
+      "team_a": "加纳",
+      "team_b": "尼日利亚",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2022世预赛非洲区附加赛",
+      "stage": "Playoff Final",
+      "result": "draw",
+      "notes": "加纳客场进球优势晋级"
+    },
+    {
+      "date": "2022-11-27",
+      "team_a": "法国",
+      "team_b": "丹麦",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group D",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-29",
+      "team_a": "荷兰",
+      "team_b": "卡塔尔",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group A",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-30",
+      "team_a": "墨西哥",
+      "team_b": "沙特阿拉伯",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group C",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-01",
+      "team_a": "加拿大",
+      "team_b": "摩洛哥",
+      "score_a": 1,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group F",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-12-02",
+      "team_a": "葡萄牙",
+      "team_b": "韩国",
+      "score_a": 1,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group H",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-12-02",
+      "team_a": "巴西",
+      "team_b": "喀麦隆",
+      "score_a": 0,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group G",
+      "result": "win_b"
+    },
+    {
+      "date": "2026-06-11",
+      "team_a": "墨西哥",
+      "team_b": "南非",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2026世界杯小组赛",
+      "stage": "Group A",
+      "result": "win_a",
+      "notes": "揭幕战，基尼奥内斯首开记录"
+    },
+    {
+      "date": "2026-06-12",
+      "team_a": "韩国",
+      "team_b": "捷克",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2026世界杯小组赛",
+      "stage": "Group A",
+      "result": "win_a",
+      "notes": "黄仁范扳平，吴贤揆反超"
+    },
+    {
+      "date": "2026-05-30",
+      "team_a": "西班牙",
+      "team_b": "伊拉克",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2026世界杯热身赛",
+      "stage": "Friendly",
+      "result": "draw"
+    },
+    {
+      "date": "2026-06-03",
+      "team_a": "法国",
+      "team_b": "科特迪瓦",
+      "score_a": 1,
+      "score_b": 2,
+      "tournament": "2026世界杯热身赛",
+      "stage": "Friendly",
+      "result": "win_b"
+    },
+    {
+      "date": "2026-06-04",
+      "team_a": "荷兰",
+      "team_b": "阿尔及利亚",
+      "score_a": 0,
+      "score_b": 1,
+      "tournament": "2026世界杯热身赛",
+      "stage": "Friendly",
+      "result": "win_b"
+    },
+    {
+      "date": "2026-06-05",
+      "team_a": "摩洛哥",
+      "team_b": "马达加斯加",
+      "score_a": 4,
+      "score_b": 0,
+      "tournament": "2026世界杯热身赛",
+      "stage": "Friendly",
+      "result": "win_a"
+    },
+    {
+      "date": "2026-06-07",
+      "team_a": "英格兰",
+      "team_b": "哥斯达黎加",
+      "score_a": 3,
+      "score_b": 0,
+      "tournament": "2026世界杯热身赛",
+      "stage": "Friendly",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-02",
+      "team_a": "乌拉圭",
+      "team_b": "加纳",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group H",
+      "result": "win_a"
+    },
+    {
+      "date": "2018-07-07",
+      "team_a": "瑞典",
+      "team_b": "英格兰",
+      "score_a": 0,
+      "score_b": 2,
+      "tournament": "2018世界杯1/4决赛",
+      "stage": "QF",
+      "result": "win_b"
+    },
+    {
+      "date": "2018-07-07",
+      "team_a": "俄罗斯",
+      "team_b": "克罗地亚",
+      "score_a": 2,
+      "score_b": 2,
+      "tournament": "2018世界杯1/4决赛",
+      "stage": "QF",
+      "result": "draw",
+      "notes": "克罗地亚点球4-3获胜"
+    },
+    {
+      "date": "2018-07-01",
+      "team_a": "西班牙",
+      "team_b": "俄罗斯",
+      "score_a": 1,
+      "score_b": 1,
+      "tournament": "2018世界杯1/8决赛",
+      "stage": "R16",
+      "result": "draw",
+      "notes": "俄罗斯点球4-3获胜"
+    },
+    {
+      "date": "2022-11-22",
+      "team_a": "丹麦",
+      "team_b": "突尼斯",
+      "score_a": 0,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group D",
+      "result": "draw"
+    },
+    {
+      "date": "2022-11-26",
+      "team_a": "波兰",
+      "team_b": "沙特阿拉伯",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group C",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-28",
+      "team_a": "韩国",
+      "team_b": "加纳",
+      "score_a": 2,
+      "score_b": 3,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group H",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-11-28",
+      "team_a": "喀麦隆",
+      "team_b": "塞尔维亚",
+      "score_a": 3,
+      "score_b": 3,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group G",
+      "result": "draw"
+    },
+    {
+      "date": "2022-11-26",
+      "team_a": "法国",
+      "team_b": "丹麦",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group D",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-11-29",
+      "team_a": "伊朗",
+      "team_b": "美国",
+      "score_a": 0,
+      "score_b": 1,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group B",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-11-29",
+      "team_a": "威尔士",
+      "team_b": "英格兰",
+      "score_a": 0,
+      "score_b": 3,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group B",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-11-25",
+      "team_a": "卡塔尔",
+      "team_b": "塞内加尔",
+      "score_a": 1,
+      "score_b": 3,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group A",
+      "result": "win_b"
+    },
+    {
+      "date": "2022-11-29",
+      "team_a": "荷兰",
+      "team_b": "卡塔尔",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group A",
+      "result": "win_a"
+    },
+    {
+      "date": "2022-12-03",
+      "team_a": "厄瓜多尔",
+      "team_b": "塞内加尔",
+      "score_a": 1,
+      "score_b": 2,
+      "tournament": "2022世界杯小组赛",
+      "stage": "Group A",
+      "result": "win_b"
+    },
+    {
+      "date": "2026-06-12",
+      "team_a": "墨西哥",
+      "team_b": "南非",
+      "score_a": 2,
+      "score_b": 0,
+      "tournament": "2026世界杯小组赛",
+      "stage": "Group"
+    },
+    {
+      "date": "2026-06-13",
+      "team_a": "韩国",
+      "team_b": "捷克",
+      "score_a": 2,
+      "score_b": 1,
+      "tournament": "2026世界杯小组赛",
+      "stage": "Group"
+    },
+    {
+      "date": "2026-06-14",
+      "team_a": "德国",
+      "team_b": "库拉索",
+      "score_a": 7,
+      "score_b": 1,
+      "tournament": "2026世界杯小组赛",
+      "stage": "Group"
+    }
+  ]
+}
